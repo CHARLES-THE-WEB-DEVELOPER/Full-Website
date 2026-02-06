@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="CareHealth Hospital News & Events - Hospital updates, medical camps, community outreach programs"
+    />
+    <title>News & Events - CareHealth Hospital</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- ========== HEADER ========== -->
+    <header>
+      <div class="header-top">
+        <div class="header-top-content">
+          <div class="header-contact">
+            <a href="tel:+233240000000"
+              ><i class="fas fa-phone"></i> +233 24 000 0000</a
+            >
+            <a href="mailto:info@carehealthgh.com"
+              ><i class="fas fa-envelope"></i> info@carehealthgh.com</a
+            >
+            <a href="emergency.html"
+              ><i class="fas fa-map-marker-alt"></i> Emergency: Visit Our ER</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <nav class="navbar container">
+        <div class="logo">
+          <div class="logo-icon">
+            <i class="fas fa-heart"></i>
+          </div>
+          <span>CareHealth</span>
+        </div>
+
+        <ul class="nav-menu">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="departments.html" class="nav-link">Departments</a></li>
+          <li><a href="doctors.html" class="nav-link">Our Doctors</a></li>
+          <li><a href="appointments.html" class="nav-link">Appointments</a></li>
+          <li>
+            <a href="patient-resources.html" class="nav-link"
+              >Patient Resources</a
+            >
+          </li>
+          <li><a href="blog.html" class="nav-link">Blog</a></li>
+          <li><a href="emergency.html" class="nav-emergency">Emergency</a></li>
+          <li>
+            <a href="#" class="nav-link" onclick="openModal('loginModal')"
+              >Login</a
+            >
+          </li>
+          <li>
+            <a href="#" class="nav-link" onclick="openModal('signupModal')"
+              >Sign Up</a
+            >
+          </li>
+        </ul>
+
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ========== PAGE HERO ========== -->
+    <section class="hero" style="padding: 60px 20px">
+      <div class="hero-content">
+        <h1>News & Events</h1>
+        <p>Latest updates, medical camps, and community outreach programs</p>
+      </div>
+    </section>
+
+    <!-- ========== NEWS ARTICLES ========== -->
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <h2>Latest News</h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div style="max-width: 900px; margin: 0 auto">
+          <!-- News 1 -->
+          <article class="card mb-3 animate-on-scroll">
+            <div class="row col-2" style="gap: 0">
+              <div
+                style="
+                  background: linear-gradient(135deg, #0066cc, #0052a3);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  min-height: 250px;
+                "
+              >
+                <i
+                  class="fas fa-hospital"
+                  style="font-size: 4rem; color: white"
+                ></i>
+              </div>
+              <div class="card-body">
+                <p
+                  style="
+                    color: var(--gray-medium);
+                    font-size: 0.85rem;
+                    margin-bottom: 10px;
+                  "
+                >
+                  <i class="fas fa-calendar"></i> March 20, 2024
+                </p>
+                <h3 class="text-primary mb-2">
+                  Advanced Robotic Surgery Center Inaugurated
+                </h3>
+                <p>
+                  CareHealth Hospital proudly inaugurates its state-of-the-art
+                  robotic surgery center. This facility will enhance surgical
+                  precision and reduce patient recovery times significantly.
+                </p>
+                <a href="#" class="btn btn-primary btn-sm">Read More</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- News 2 -->
+          <article class="card mb-3 animate-on-scroll">
+            <div class="row col-2" style="gap: 0">
+              <div
+                style="
+                  background: linear-gradient(135deg, #00a651, #008540);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  min-height: 250px;
+                "
+              >
+                <i
+                  class="fas fa-users"
+                  style="font-size: 4rem; color: white"
+                ></i>
+              </div>
+              <div class="card-body">
+                <p
+                  style="
+                    color: var(--gray-medium);
+                    font-size: 0.85rem;
+                    margin-bottom: 10px;
+                  "
+                >
+                  <i class="fas fa-calendar"></i> March 18, 2024
+                </p>
+                <h3 class="text-primary mb-2">
+                  Community Health Camp - Free Checkups
+                </h3>
+                <p>
+                  Join us for our monthly free health screening camp. Get your
+                  blood pressure, diabetes screening, and general health checkup
+                  done by our medical professionals at no cost.
+                </p>
+                <a href="#" class="btn btn-primary btn-sm">Read More</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- News 3 -->
+          <article class="card mb-3 animate-on-scroll">
+            <div class="row col-2" style="gap: 0">
+              <div
+                style="
+                  background: linear-gradient(135deg, #f39200, #e87700);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  min-height: 250px;
+                "
+              >
+                <i
+                  class="fas fa-graduation-cap"
+                  style="font-size: 4rem; color: white"
+                ></i>
+              </div>
+              <div class="card-body">
+                <p
+                  style="
+                    color: var(--gray-medium);
+                    font-size: 0.85rem;
+                    margin-bottom: 10px;
+                  "
+                >
+                  <i class="fas fa-calendar"></i> March 15, 2024
+                </p>
+                <h3 class="text-primary mb-2">
+                  Medical Education Seminar: Latest in Cardiology
+                </h3>
+                <p>
+                  CareHealth hosts a seminar on recent advancements in cardiac
+                  care. Our cardiologists discuss new treatment protocols and
+                  innovations in heart disease management.
+                </p>
+                <a href="#" class="btn btn-primary btn-sm">Read More</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== UPCOMING EVENTS ========== -->
+    <section class="bg-light">
+      <div class="container">
+        <div class="section-header">
+          <h2>Upcoming Events</h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="row col-3">
+          <div class="card animate-on-scroll">
+            <div class="card-body">
+              <p
+                style="
+                  color: var(--danger-color);
+                  font-weight: 600;
+                  margin-bottom: 10px;
+                "
+              >
+                <i class="fas fa-calendar-alt"></i> April 5, 2024
+              </p>
+              <h4 class="text-primary">World Health Day Celebration</h4>
+              <p style="color: var(--gray-dark); margin-bottom: 15px">
+                Join us in celebrating World Health Day with awareness programs,
+                health talks, and free health checkups.
+              </p>
+              <a href="#" class="btn btn-primary btn-sm">Register</a>
+            </div>
+          </div>
+
+          <div class="card animate-on-scroll">
+            <div class="card-body">
+              <p
+                style="
+                  color: var(--danger-color);
+                  font-weight: 600;
+                  margin-bottom: 10px;
+                "
+              >
+                <i class="fas fa-calendar-alt"></i> April 10, 2024
+              </p>
+              <h4 class="text-primary">Diabetes Awareness Camp</h4>
+              <p style="color: var(--gray-dark); margin-bottom: 15px">
+                Free diabetes screening, nutritionist consultation, and
+                lifestyle counseling for diabetes management.
+              </p>
+              <a href="#" class="btn btn-primary btn-sm">Register</a>
+            </div>
+          </div>
+
+          <div class="card animate-on-scroll">
+            <div class="card-body">
+              <p
+                style="
+                  color: var(--danger-color);
+                  font-weight: 600;
+                  margin-bottom: 10px;
+                "
+              >
+                <i class="fas fa-calendar-alt"></i> April 15, 2024
+              </p>
+              <h4 class="text-primary">Maternal Health Seminar</h4>
+              <p style="color: var(--gray-dark); margin-bottom: 15px">
+                Expert guidance on pregnancy care, labor, and postpartum health
+                for expecting and new mothers.
+              </p>
+              <a href="#" class="btn btn-primary btn-sm">Register</a>
+            </div>
+          </div>
+
+          <div class="card animate-on-scroll">
+            <div class="card-body">
+              <p
+                style="
+                  color: var(--danger-color);
+                  font-weight: 600;
+                  margin-bottom: 10px;
+                "
+              >
+                <i class="fas fa-calendar-alt"></i> April 20, 2024
+              </p>
+              <h4 class="text-primary">Mental Health Awareness Week</h4>
+              <p style="color: var(--gray-dark); margin-bottom: 15px">
+                Talks on mental health, stress management, and psychological
+                well-being by mental health professionals.
+              </p>
+              <a href="#" class="btn btn-primary btn-sm">Register</a>
+            </div>
+          </div>
+
+          <div class="card animate-on-scroll">
+            <div class="card-body">
+              <p
+                style="
+                  color: var(--danger-color);
+                  font-weight: 600;
+                  margin-bottom: 10px;
+                "
+              >
+                <i class="fas fa-calendar-alt"></i> April 25, 2024
+              </p>
+              <h4 class="text-primary">Community Wellness Program</h4>
+              <p style="color: var(--gray-dark); margin-bottom: 15px">
+                Yoga, fitness classes, health talks, and wellness activities for
+                the entire community.
+              </p>
+              <a href="#" class="btn btn-primary btn-sm">Register</a>
+            </div>
+          </div>
+
+          <div class="card animate-on-scroll">
+            <div class="card-body">
+              <p
+                style="
+                  color: var(--danger-color);
+                  font-weight: 600;
+                  margin-bottom: 10px;
+                "
+              >
+                <i class="fas fa-calendar-alt"></i> May 1, 2024
+              </p>
+              <h4 class="text-primary">
+                Health Professionals Recruitment Drive
+              </h4>
+              <p style="color: var(--gray-dark); margin-bottom: 15px">
+                Join our team! Recruitment drive for doctors, nurses, and
+                paramedical staff positions.
+              </p>
+              <a href="#" class="btn btn-primary btn-sm">Apply Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>About CareHealth</h4>
+          <p>
+            CareHealth Hospital is a leading healthcare provider dedicated to
+            excellence in medical care, patient safety, and community health.
+          </p>
+          <div class="social-links">
+            <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="departments.html">Departments</a></li>
+            <li><a href="doctors.html">Our Doctors</a></li>
+            <li><a href="appointments.html">Book Appointment</a></li>
+            <li><a href="emergency.html">Emergency</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <p>
+            <i class="fas fa-map-marker-alt"></i> No. 12 Hospital Road, Accra,
+            Ghana
+          </p>
+          <p><i class="fas fa-phone"></i> +233 24 000 0000</p>
+          <p><i class="fas fa-envelope"></i> info@carehealthgh.com</p>
+          <p><i class="fas fa-clock"></i> Mon - Sun: 24/7 Open</p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Newsletter</h4>
+          <p>Subscribe to get health tips and updates</p>
+          <div class="footer-newsletter-form">
+            <input
+              type="email"
+              id="newsletterEmail"
+              placeholder="Enter your email"
+              required
+            />
+            <button onclick="subscribeNewsletter()">Subscribe</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+          <a href="#">Accessibility</a>
+          <a href="#">Contact Us</a>
+        </div>
+        <p>&copy; 2024 CareHealth Hospital. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Auth Modals -->
+    <div
+      id="loginModal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="loginTitle"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 id="loginTitle">Patient Login</h3>
+          <button
+            class="modal-close"
+            onclick="closeModal('loginModal')"
+            aria-label="Close"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <form
+            id="loginForm"
+            class="auth-form"
+            onsubmit="return validateLoginForm('loginForm')"
+          >
+            <div class="form-group">
+              <label for="loginEmail">Email</label>
+              <input type="email" id="loginEmail" name="email" required />
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <button class="btn btn-primary btn-block" type="submit">
+                Login
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="signupModal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="signupTitle"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 id="signupTitle">Create an Account</h3>
+          <button
+            class="modal-close"
+            onclick="closeModal('signupModal')"
+            aria-label="Close"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <form
+            id="signupForm"
+            class="auth-form"
+            onsubmit="return validateSignupForm('signupForm')"
+          >
+            <div class="form-group">
+              <label for="signupEmail">Email</label>
+              <input type="email" id="signupEmail" name="email" required />
+            </div>
+            <div class="form-group">
+              <label for="signupPassword">Password</label>
+              <input
+                type="password"
+                id="signupPassword"
+                name="password"
+                required
+                minlength="8"
+              />
+              <div id="signupPasswordStrength" class="password-strength">
+                <i></i>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="signupConfirm">Confirm Password</label>
+              <input
+                type="password"
+                id="signupConfirm"
+                name="confirm"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <button class="btn btn-primary btn-block" type="submit">
+                Create Account
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact panel -->
+    <div
+      class="contact-toggle"
+      title="Need help?"
+      aria-label="Open contact panel"
+    >
+      <i class="fas fa-comments"></i>
+    </div>
+    <aside class="contact-panel" aria-hidden="true" aria-label="Contact panel">
+      <div class="panel-header">
+        <strong>Need Help?</strong>
+        <button
+          class="modal-close"
+          onclick="toggleContactPanel()"
+          aria-label="Close contact panel"
+        >
+          &times;
+        </button>
+      </div>
+      <div class="panel-body">
+        <form id="contactPanelForm" onsubmit="return false">
+          <div class="form-group">
+            <label for="contactName">Full Name</label>
+            <input type="text" id="contactName" name="name" required />
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Email</label>
+            <input type="email" id="contactEmail" name="email" required />
+          </div>
+          <div class="form-group">
+            <label for="contactSubject">Subject</label>
+            <input type="text" id="contactSubject" name="subject" required />
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" name="message" required></textarea>
+          </div>
+          <div class="form-group">
+            <button
+              class="btn btn-primary btn-block"
+              type="submit"
+              onclick="submitContactPanelForm(event)"
+            >
+              Send Message
+            </button>
+          </div>
+        </form>
+      </div>
+    </aside>
+
+    <script src="../assets/js/main.js"></script>
+  </body>
+</html>

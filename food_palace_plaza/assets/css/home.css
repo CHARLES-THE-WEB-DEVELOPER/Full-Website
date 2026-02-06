@@ -1,0 +1,149 @@
+.root-fix{display:none}
+/* Consolidated mobile-first homepage CSS */
+:root{
+  --color-bg:#fbfaf8;
+  --color-surface:#ffffff;
+  --primary:#0b3d2e;
+  --primary-2:#0f5a43;
+  --accent:#ff6f59;
+  --accent-dark:#d85b47;
+  --muted:#505b57;
+  --card:#ffffff;
+  --max-width:1100px;
+  --card-radius:12px;
+  --shadow-sm:0 8px 26px rgba(11,18,16,0.06);
+  --shadow-lg:0 28px 70px rgba(11,18,16,0.08);
+  --gap:16px;
+  --ease:cubic-bezier(.2,.9,.2,1);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:Inter,system-ui,Segoe UI,Arial,Roboto,sans-serif;line-height:1.55;color:var(--muted);background:var(--color-bg);margin:0;font-size:16px;-webkit-font-smoothing:antialiased}
+
+/* Fluid container */
+.container{width:100%;max-width:var(--max-width);margin:0 auto;padding:0 1rem}
+
+/* Header */
+.site-header{background:linear-gradient(90deg,rgba(255,244,234,0.9),rgba(255,250,246,0.6));border-bottom:1px solid rgba(160,58,32,0.06)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:.75rem 0}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:inherit}
+.logo{width:44px;height:44px;object-fit:cover;border-radius:8px}
+.brand-text{font-family:Playfair Display,serif;font-weight:700;font-size:1.05rem;color:var(--primary)}
+.nav-toggle{display:none;background:none;border:0;font-size:1.35rem;padding:.35rem}
+.main-nav{display:flex;gap:0.5rem;align-items:center}
+.main-nav a{padding:.4rem .6rem;border-radius:8px;text-decoration:none;color:inherit}
+
+/* Hero (mobile-first) */
+.hero{padding:1.25rem 0}
+.hero-inner{display:grid;grid-template-columns:1fr;gap:1rem;align-items:start}
+.hero-text h2{font-family:Playfair Display,serif;font-size:1.6rem;line-height:1.05;margin:0 0 .5rem;color:var(--primary-2);font-weight:700}
+.tagline{margin:0 0 .5rem;color:var(--accent)}
+.welcome{margin:0 0 .75rem;color:#4f4036}
+.hero-media img{width:100%;height:auto;object-fit:cover;border-radius:10px;box-shadow:var(--shadow-sm);display:block}
+
+/* Buttons and utilities (consistent with global styles) */
+.btn{display:inline-block;padding:12px 14px;border-radius:12px;background:linear-gradient(90deg,var(--primary),var(--accent));color:#fff;border:0;box-shadow:var(--shadow-sm);text-decoration:none;font-weight:700;transition:transform .32s var(--ease),box-shadow .32s var(--ease)}
+.btn:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 40px rgba(11,18,16,0.12)}
+.btn:active{transform:translateY(-2px) scale(0.995)}
+.btn:focus{outline:none;box-shadow:0 0 0 6px rgba(11,61,46,0.12)}
+.btn-cta{background:linear-gradient(90deg,var(--primary),var(--accent));color:#fff;border:0}
+.btn-outline{background:transparent;border:1px solid rgba(160,58,32,0.12);color:var(--accent-dark);padding:10px 12px;border-radius:10px}
+
+@media (prefers-reduced-motion:reduce){
+  .btn,.btn-cta{transition:none!important}
+}
+
+/* Cards */
+.card{background:var(--card);padding:0;border-radius:calc(var(--card-radius));overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .28s var(--ease),box-shadow .28s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+
+/* Carousel */
+.carousel{position:relative;overflow:hidden;border-radius:10px}
+.carousel-track{display:flex;transition:transform .5s ease}
+.carousel-slide{min-width:100%;flex:0 0 100%;position:relative}
+.carousel-slide img{width:100%;height:auto;display:block;object-fit:cover;aspect-ratio:16/9}
+.carousel-slide figcaption{position:absolute;left:1rem;bottom:1rem;background:linear-gradient(90deg,rgba(0,0,0,0.55),rgba(0,0,0,0.2));color:#fff;padding:.5rem .7rem;border-radius:8px;font-weight:600}
+.carousel-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.95);border:0;padding:.35rem .5rem;border-radius:8px;cursor:pointer;font-size:1.25rem;color:var(--accent-dark);box-shadow:0 6px 18px rgba(78,50,40,0.08)}
+.carousel-prev{left:8px}
+.carousel-next{right:8px}
+.carousel-indicators{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;display:flex;gap:.5rem}
+.carousel-indicators button{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.7);border:0}
+.carousel-indicators button[aria-current="true"]{background:var(--accent)}
+
+/* Sticky order button (touch sized) */
+.sticky-order{position:fixed;right:14px;bottom:18px;background:linear-gradient(180deg,var(--primary),var(--accent));color:#fff;padding:10px 14px;border-radius:999px;box-shadow:var(--shadow-lg);z-index:1400;font-weight:700;text-decoration:none}
+
+/* Why grid and general grids */
+.why{padding:1.25rem 0}
+.why-grid{display:grid;grid-template-columns:repeat(1,1fr);gap:var(--gap)}
+.why-card{background:var(--card);padding:1rem;border-radius:10px;box-shadow:var(--shadow-sm)}
+
+.dish-of-day-card{display:flex;flex-direction:column;gap:.75rem;align-items:flex-start;background:var(--card);padding:1rem;border-radius:10px}
+.dish-of-day-card img{width:100%;height:auto;object-fit:cover;border-radius:8px}
+
+.grid{display:grid;grid-template-columns:repeat(1,1fr);gap:1rem}
+.card img{width:100%;height:auto;object-fit:cover}
+.card h3{margin:.6rem .6rem 0 .6rem;font-size:1rem}
+.card p{margin:.25rem .6rem .8rem .6rem;color:#5e4b43}
+
+/* Footer */
+.site-footer{margin-top:2rem;background:linear-gradient(180deg,#fff7f2,#fff3e8);padding:1rem 0;border-top:1px solid rgba(160,58,32,0.06)}
+.footer-inner{display:flex;gap:1rem;justify-content:space-between;align-items:flex-start}
+.footer-col h4{margin:0 0 .5rem;color:var(--accent-dark)}
+.footer-bottom{font-size:.9rem;color:#7a6457;padding-top:.8rem}
+.footer-logo img{width:64px;height:64px;object-fit:cover;border-radius:10px;box-shadow:var(--shadow-sm)}
+
+/* Footer behaviour for mobile */
+.footer-toggle{display:none;border:0;background:var(--primary);color:#fff;padding:8px 10px;border-radius:10px;font-size:1.1rem;cursor:pointer}
+.footer-inner{transition:max-height .36s var(--ease),opacity .32s var(--ease);overflow:hidden}
+
+/* Responsive breakpoints */
+@media (min-width:701px){
+  .hero-inner{grid-template-columns:1fr minmax(260px,44%);gap:1.5rem}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .dish-of-day-card{flex-direction:row;align-items:center}
+}
+
+@media (min-width:1001px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .why-grid{grid-template-columns:repeat(4,1fr)}
+  .container{padding:0 1.25rem}
+}
+
+@media (max-width:700px){
+  .nav-toggle{display:block}
+  .main-nav{display:none;position:absolute;right:1rem;top:64px;background:var(--card);padding:.75rem;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,0.08);flex-direction:column;width:calc(100% - 2rem);z-index:1500}
+  .main-nav.open{display:flex}
+  .main-nav a{padding:.6rem 1rem}
+
+  .hero{padding:1rem 0}
+  .carousel-slide img{height:200px;object-fit:cover}
+  .footer-toggle{display:inline-flex;align-items:center;gap:.5rem;margin:8px 0}
+  .footer-inner{display:block;max-height:0;opacity:0;padding:0;margin:0}
+  .footer-inner.expanded{max-height:1200px;opacity:1;padding:12px 0;margin:8px 0}
+  .footer-inner .footer-col{padding:10px 0}
+  .footer-logo img{width:52px;height:52px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .card, .carousel-track, .hero-text{transition:none!important}
+}
+
+/* Bottom navigation (mobile) - simple app-like bar */
+.bottom-nav{display:none}
+@media (max-width:700px){
+  .bottom-nav{display:flex;position:fixed;right:12px;left:12px;bottom:12px;height:62px;background:linear-gradient(180deg,#ffffff, #fffaf8);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,0.12);align-items:center;justify-content:space-around;z-index:1600;padding:6px}
+  .bottom-nav__item{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--muted);font-weight:700;padding:6px 8px;border-radius:10px;min-width:44px}
+  .bottom-nav__item[aria-current="true"]{color:var(--primary);background:linear-gradient(180deg,rgba(11,61,46,0.06),rgba(255,111,89,0.03))}
+  .bottom-nav__icon{font-size:20px;line-height:1}
+  .bottom-nav__label{font-size:11px;margin-top:2px}
+  /* make sure sticky order doesn't conflict with bottom nav */
+  .sticky-order{bottom:84px}
+}
+
+@media (min-width:701px){
+  /* desktop: hide bottom nav and keep header nav visible */
+  .bottom-nav{display:none}
+}

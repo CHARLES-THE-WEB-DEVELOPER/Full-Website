@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Book your appointment at CareHealth Hospital - Easy online scheduling with specialists"
+    />
+    <title>Book Appointment - CareHealth Hospital</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 5px;
+        margin-top: 15px;
+      }
+      .calendar-day-header {
+        text-align: center;
+        font-weight: 600;
+        color: var(--primary-color);
+        padding: 10px;
+      }
+      .calendar-day {
+        text-align: center;
+        padding: 10px;
+        border: 1px solid var(--gray-light);
+        border-radius: 5px;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+      .calendar-day:hover:not(.disabled) {
+        background-color: var(--primary-color);
+        color: white;
+      }
+      .calendar-day.disabled {
+        color: #ccc;
+        cursor: not-allowed;
+        background-color: #f0f0f0;
+      }
+      .calendar-empty {
+        padding: 10px;
+      }
+      .time-slot {
+        display: inline-block;
+        padding: 10px 15px;
+        border: 1px solid var(--gray-light);
+        margin: 5px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+      .time-slot:hover {
+        background-color: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+      }
+      .time-slot.selected {
+        background-color: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ========== HEADER ========== -->
+    <header>
+      <div class="header-top">
+        <div class="header-top-content">
+          <div class="header-contact">
+            <a href="tel:+233240000000"
+              ><i class="fas fa-phone"></i> +233 24 000 0000</a
+            >
+            <a href="mailto:info@carehealthgh.com"
+              ><i class="fas fa-envelope"></i> info@carehealthgh.com</a
+            >
+            <a href="emergency.html"
+              ><i class="fas fa-map-marker-alt"></i> Emergency: Visit Our ER</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <nav class="navbar container">
+        <div class="logo">
+          <div class="logo-icon">
+            <i class="fas fa-heart"></i>
+          </div>
+          <span>CareHealth</span>
+        </div>
+
+        <ul class="nav-menu">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="departments.html" class="nav-link">Departments</a></li>
+          <li><a href="doctors.html" class="nav-link">Our Doctors</a></li>
+          <li>
+            <a href="appointments.html" class="nav-link active">Appointments</a>
+          </li>
+          <li>
+            <a href="patient-resources.html" class="nav-link"
+              >Patient Resources</a
+            >
+          </li>
+          <li><a href="blog.html" class="nav-link">Blog</a></li>
+          <li><a href="emergency.html" class="nav-emergency">Emergency</a></li>
+          <li>
+            <a href="#" class="nav-link" onclick="openModal('loginModal')"
+              >Login</a
+            >
+          </li>
+          <li>
+            <a href="#" class="nav-link" onclick="openModal('signupModal')"
+              >Sign Up</a
+            >
+          </li>
+        </ul>
+
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ========== PAGE HERO ========== -->
+    <section class="hero" style="padding: 60px 20px">
+      <div class="hero-content">
+        <h1>Book Your Appointment</h1>
+        <p>Schedule a consultation with our specialists</p>
+      </div>
+    </section>
+
+    <!-- ========== BOOKING FORM ========== -->
+    <section>
+      <div class="container">
+        <div class="row col-2">
+          <div>
+            <div class="section-header text-left">
+              <h2>Online Booking</h2>
+              <div class="section-divider" style="margin-left: 0"></div>
+            </div>
+
+            <form
+              id="appointmentForm"
+              onsubmit="return submitAppointmentForm()"
+            >
+              <div class="form-group">
+                <label for="patientName">Full Name *</label>
+                <input
+                  type="text"
+                  id="patientName"
+                  name="patientName"
+                  required
+                  placeholder="Enter your full name"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="patientEmail">Email Address *</label>
+                <input
+                  type="email"
+                  id="patientEmail"
+                  name="patientEmail"
+                  required
+                  placeholder="your@email.com"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="patientPhone">Phone Number *</label>
+                <input
+                  type="tel"
+                  id="patientPhone"
+                  name="patientPhone"
+                  required
+                  placeholder="(123) 456-7890"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="patientAge">Age *</label>
+                <input
+                  type="number"
+                  id="patientAge"
+                  name="patientAge"
+                  required
+                  min="1"
+                  max="150"
+                  placeholder="Enter your age"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="department">Department *</label>
+                <select id="department" name="department" required>
+                  <option value="">Select a Department</option>
+                  <option value="cardiology">Cardiology</option>
+                  <option value="pediatrics">Pediatrics</option>
+                  <option value="surgery">Surgery</option>
+                  <option value="maternity">Maternity & OB/GYN</option>
+                  <option value="radiology">Radiology</option>
+                  <option value="neurology">Neurology</option>
+                  <option value="orthopedics">Orthopedics</option>
+                  <option value="dermatology">Dermatology</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="doctor">Select Doctor (Optional)</label>
+                <select id="doctor" name="doctor">
+                  <option value="">Any Available Doctor</option>
+                  <option value="dr-wilson">
+                    Dr. James Wilson - Cardiology
+                  </option>
+                  <option value="dr-mitchell">
+                    Dr. Sarah Mitchell - Pediatrics
+                  </option>
+                  <option value="dr-chen">Dr. Michael Chen - Surgery</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="appointmentDate">Preferred Date *</label>
+                <input
+                  type="date"
+                  id="appointmentDate"
+                  name="appointmentDate"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Preferred Time *</label>
+                <div>
+                  <button
+                    type="button"
+                    class="time-slot"
+                    onclick="selectTime('09:00', this)"
+                  >
+                    9:00 AM
+                  </button>
+                  <button
+                    type="button"
+                    class="time-slot"
+                    onclick="selectTime('10:00', this)"
+                  >
+                    10:00 AM
+                  </button>
+                  <button
+                    type="button"
+                    class="time-slot"
+                    onclick="selectTime('11:00', this)"
+                  >
+                    11:00 AM
+                  </button>
+                  <button
+                    type="button"
+                    class="time-slot"
+                    onclick="selectTime('02:00', this)"
+                  >
+                    2:00 PM
+                  </button>
+                  <button
+                    type="button"
+                    class="time-slot"
+                    onclick="selectTime('03:00', this)"
+                  >
+                    3:00 PM
+                  </button>
+                  <button
+                    type="button"
+                    class="time-slot"
+                    onclick="selectTime('04:00', this)"
+                  >
+                    4:00 PM
+                  </button>
+                </div>
+                <input
+                  type="hidden"
+                  id="appointmentTime"
+                  name="appointmentTime"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="symptoms">Chief Complaints / Symptoms *</label>
+                <textarea
+                  id="symptoms"
+                  name="symptoms"
+                  required
+                  placeholder="Describe your symptoms or reason for visit"
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="medicalHistory">Medical History</label>
+                <textarea
+                  id="medicalHistory"
+                  name="medicalHistory"
+                  placeholder="Any relevant medical conditions or medications"
+                ></textarea>
+              </div>
+
+              <div class="form-check">
+                <input type="checkbox" id="terms" name="terms" required />
+                <label for="terms">I agree to the terms and conditions *</label>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-block">
+                Confirm Appointment
+              </button>
+            </form>
+          </div>
+
+          <!-- ========== BOOKING INFO SIDEBAR ========== -->
+          <div>
+            <div class="card">
+              <div class="card-body">
+                <h3 class="text-primary mb-3">
+                  <i class="fas fa-info-circle"></i> Booking Information
+                </h3>
+
+                <div class="mb-3">
+                  <h5 class="text-secondary">How to Book</h5>
+                  <ol style="padding-left: 20px">
+                    <li>Fill in your personal details</li>
+                    <li>Select your preferred department</li>
+                    <li>Choose a date and time</li>
+                    <li>Review and confirm your booking</li>
+                    <li>Receive confirmation via email</li>
+                  </ol>
+                </div>
+
+                <hr style="margin: 20px 0" />
+
+                <div class="mb-3">
+                  <h5 class="text-secondary">Important Notes</h5>
+                  <ul style="padding-left: 20px">
+                    <li>Please arrive 15 minutes early</li>
+                    <li>Bring valid ID and insurance documents</li>
+                    <li>Cancel at least 24 hours in advance</li>
+                    <li>Bring medical records if available</li>
+                  </ul>
+                </div>
+
+                <hr style="margin: 20px 0" />
+
+                <div class="alert alert-info">
+                  <strong>Need Immediate Help?</strong>
+                  <p>
+                    Call our hotline at <strong>+1 (234) 567-8900</strong> for
+                    urgent appointments.
+                  </p>
+                </div>
+
+                <div class="alert alert-warning">
+                  <strong>Emergency?</strong>
+                  <p>
+                    If this is an emergency, please visit the emergency room or
+                    call 911.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card mt-3">
+              <div class="card-body">
+                <h4 class="text-primary mb-3">
+                  <i class="fas fa-video"></i> Telemedicine
+                </h4>
+                <p>
+                  Prefer a virtual consultation? Select telemedicine appointment
+                  type during booking.
+                </p>
+                <a href="#" class="btn btn-outline">Learn More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PATIENT LOGIN ========== -->
+    <section class="bg-light">
+      <div class="container">
+        <div class="section-header">
+          <h2>Existing Patients</h2>
+          <div class="section-divider"></div>
+          <p class="subtitle">Check or manage your existing appointments</p>
+        </div>
+
+        <div class="row col-2">
+          <div class="card">
+            <div class="card-body">
+              <h3 class="text-primary mb-3">My Appointments</h3>
+              <form>
+                <div class="form-group">
+                  <label for="loginEmail">Email or Patient ID *</label>
+                  <input
+                    type="text"
+                    id="loginEmail"
+                    placeholder="Enter your email or patient ID"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="loginPassword">Password *</label>
+                  <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    required
+                  />
+                </div>
+                <button type="button" class="btn btn-primary btn-block">
+                  Sign In
+                </button>
+                <p style="text-align: center; margin-top: 15px">
+                  <a href="#">Forgot password?</a> |
+                  <a href="#">Create account</a>
+                </p>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <h3 class="text-primary mb-3">Why Register?</h3>
+              <ul style="padding-left: 20px">
+                <li>Quick appointment booking</li>
+                <li>View appointment history</li>
+                <li>Access medical records online</li>
+                <li>Receive appointment reminders</li>
+                <li>Download prescriptions</li>
+                <li>Track billing information</li>
+              </ul>
+              <button type="button" class="btn btn-secondary btn-block mt-3">
+                Create New Account
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <h2>Frequently Asked Questions</h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div style="max-width: 800px; margin: 0 auto">
+          <div id="faq1" class="accordion mb-3">
+            <h4
+              class="text-primary"
+              onclick="toggleAccordion('faq1')"
+              style="
+                cursor: pointer;
+                padding: 15px;
+                background-color: var(--gray-light);
+                border-radius: 5px;
+              "
+            >
+              <i class="fas fa-chevron-down"></i> How far in advance can I book
+              an appointment?
+            </h4>
+            <div
+              class="accordion-content"
+              style="
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+              "
+            >
+              <div
+                style="
+                  padding: 15px;
+                  border: 1px solid var(--gray-light);
+                  border-top: none;
+                "
+              >
+                <p>
+                  You can book appointments up to 30 days in advance through our
+                  online portal. For same-day or urgent appointments, please
+                  call our hotline at +1 (234) 567-8900.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div id="faq2" class="accordion mb-3">
+            <h4
+              class="text-primary"
+              onclick="toggleAccordion('faq2')"
+              style="
+                cursor: pointer;
+                padding: 15px;
+                background-color: var(--gray-light);
+                border-radius: 5px;
+              "
+            >
+              <i class="fas fa-chevron-down"></i> Can I reschedule or cancel my
+              appointment?
+            </h4>
+            <div
+              class="accordion-content"
+              style="
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+              "
+            >
+              <div
+                style="
+                  padding: 15px;
+                  border: 1px solid var(--gray-light);
+                  border-top: none;
+                "
+              >
+                <p>
+                  Yes, you can reschedule or cancel appointments up to 24 hours
+                  before the scheduled time. Log into your account or call us
+                  for changes.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div id="faq3" class="accordion mb-3">
+            <h4
+              class="text-primary"
+              onclick="toggleAccordion('faq3')"
+              style="
+                cursor: pointer;
+                padding: 15px;
+                background-color: var(--gray-light);
+                border-radius: 5px;
+              "
+            >
+              <i class="fas fa-chevron-down"></i> Do you offer telemedicine
+              consultations?
+            </h4>
+            <div
+              class="accordion-content"
+              style="
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+              "
+            >
+              <div
+                style="
+                  padding: 15px;
+                  border: 1px solid var(--gray-light);
+                  border-top: none;
+                "
+              >
+                <p>
+                  Yes! We offer virtual consultations for many conditions.
+                  Select "Telemedicine" during booking and you'll receive a
+                  video link before your appointment.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div id="faq4" class="accordion mb-3">
+            <h4
+              class="text-primary"
+              onclick="toggleAccordion('faq4')"
+              style="
+                cursor: pointer;
+                padding: 15px;
+                background-color: var(--gray-light);
+                border-radius: 5px;
+              "
+            >
+              <i class="fas fa-chevron-down"></i> What documents should I bring?
+            </h4>
+            <div
+              class="accordion-content"
+              style="
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+              "
+            >
+              <div
+                style="
+                  padding: 15px;
+                  border: 1px solid var(--gray-light);
+                  border-top: none;
+                "
+              >
+                <p>
+                  Please bring: Valid ID, insurance card, medical records from
+                  other providers (if available), list of current medications,
+                  and any relevant test results.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>About CareHealth</h4>
+          <p>
+            CareHealth Hospital is a leading healthcare provider dedicated to
+            excellence in medical care, patient safety, and community health.
+          </p>
+          <div class="social-links">
+            <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="departments.html">Departments</a></li>
+            <li><a href="doctors.html">Our Doctors</a></li>
+            <li><a href="appointments.html">Book Appointment</a></li>
+            <li><a href="emergency.html">Emergency</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <p>
+            <i class="fas fa-map-marker-alt"></i> No. 12 Hospital Road, Accra,
+            Ghana
+          </p>
+          <p><i class="fas fa-phone"></i> +233 24 000 0000</p>
+          <p><i class="fas fa-envelope"></i> info@carehealthgh.com</p>
+          <p><i class="fas fa-clock"></i> Mon - Sun: 24/7 Open</p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Newsletter</h4>
+          <p>Subscribe to get health tips and updates</p>
+          <div class="footer-newsletter-form">
+            <input
+              type="email"
+              id="newsletterEmail"
+              placeholder="Enter your email"
+              required
+            />
+            <button onclick="subscribeNewsletter()">Subscribe</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+          <a href="#">Accessibility</a>
+          <a href="#">Contact Us</a>
+        </div>
+        <p>&copy; 2024 CareHealth Hospital. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Auth Modals -->
+    <div
+      id="loginModal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="loginTitle"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 id="loginTitle">Patient Login</h3>
+          <button
+            class="modal-close"
+            onclick="closeModal('loginModal')"
+            aria-label="Close"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <form
+            id="loginForm"
+            class="auth-form"
+            onsubmit="return validateLoginForm('loginForm')"
+          >
+            <div class="form-group">
+              <label for="loginEmail">Email</label>
+              <input type="email" id="loginEmail" name="email" required />
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <button class="btn btn-primary btn-block" type="submit">
+                Login
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="signupModal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="signupTitle"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 id="signupTitle">Create an Account</h3>
+          <button
+            class="modal-close"
+            onclick="closeModal('signupModal')"
+            aria-label="Close"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <form
+            id="signupForm"
+            class="auth-form"
+            onsubmit="return validateSignupForm('signupForm')"
+          >
+            <div class="form-group">
+              <label for="signupEmail">Email</label>
+              <input type="email" id="signupEmail" name="email" required />
+            </div>
+            <div class="form-group">
+              <label for="signupPassword">Password</label>
+              <input
+                type="password"
+                id="signupPassword"
+                name="password"
+                required
+                minlength="8"
+              />
+              <div id="signupPasswordStrength" class="password-strength">
+                <i></i>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="signupConfirm">Confirm Password</label>
+              <input
+                type="password"
+                id="signupConfirm"
+                name="confirm"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <button class="btn btn-primary btn-block" type="submit">
+                Create Account
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact panel -->
+    <div
+      class="contact-toggle"
+      title="Need help?"
+      aria-label="Open contact panel"
+    >
+      <i class="fas fa-comments"></i>
+    </div>
+    <aside class="contact-panel" aria-hidden="true" aria-label="Contact panel">
+      <div class="panel-header">
+        <strong>Need Help?</strong>
+        <button
+          class="modal-close"
+          onclick="toggleContactPanel()"
+          aria-label="Close contact panel"
+        >
+          &times;
+        </button>
+      </div>
+      <div class="panel-body">
+        <form id="contactPanelForm" onsubmit="return false">
+          <div class="form-group">
+            <label for="contactName">Full Name</label>
+            <input type="text" id="contactName" name="name" required />
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Email</label>
+            <input type="email" id="contactEmail" name="email" required />
+          </div>
+          <div class="form-group">
+            <label for="contactSubject">Subject</label>
+            <input type="text" id="contactSubject" name="subject" required />
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" name="message" required></textarea>
+          </div>
+          <div class="form-group">
+            <button
+              class="btn btn-primary btn-block"
+              type="submit"
+              onclick="submitContactPanelForm(event)"
+            >
+              Send Message
+            </button>
+          </div>
+        </form>
+      </div>
+    </aside>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+      function selectTime(time, element) {
+        document.querySelectorAll(".time-slot").forEach((slot) => {
+          slot.classList.remove("selected");
+        });
+        element.classList.add("selected");
+        document.getElementById("appointmentTime").value = time;
+      }
+    </script>
+  </body>
+</html>

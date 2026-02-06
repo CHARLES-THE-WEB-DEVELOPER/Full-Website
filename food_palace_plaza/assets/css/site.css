@@ -1,0 +1,207 @@
+/* Simple site styles for Food Palace Plaza */
+:root{
+	/* Design tokens — deep green + coral accents */
+	--color-bg:#fbfaf8; /* warm off-white */
+	--color-surface:#ffffff;
+	--primary:#0b3d2e; /* deep green */
+	--primary-2:#0f5a43; /* lighter deep green */
+	--accent:#ff6f59; /* coral accent */
+	--muted:#505b57;
+	--muted-2:#7b8b88;
+	--card-radius:20px;
+	--shadow-sm:0 8px 26px rgba(11,18,16,0.06);
+	--shadow-lg:0 28px 70px rgba(11,18,16,0.08);
+	--gap:16px;
+	--ease:cubic-bezier(.2,.9,.2,1);
+	--bg:var(--color-bg);
+}
+
+/* Motion tokens */
+:root{
+	--motion-short:180ms;
+	--motion:460ms;
+	--motion-long:860ms;
+	--ease-soft: cubic-bezier(.22,.9,.3,1);
+}
+
+html{scroll-behavior:smooth}
+
+/* Page load fade */
+body{transition:opacity var(--motion) var(--ease-soft)}
+body:not(.page-loaded){opacity:0}
+
+/* Reveal-on-scroll helper */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity var(--motion) var(--ease-soft),transform var(--motion) var(--ease-soft);will-change:opacity,transform}
+.reveal.is-visible{opacity:1;transform:none}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion:reduce){
+	:root{--motion:0ms;--motion-short:0ms;--motion-long:0ms}
+	.reveal{transition:none!important;transform:none!important}
+	body{transition:none!important}
+}
+
+/* Toast (cart notifications) */
+#toast-container{pointer-events:none}
+#toast-container .toast{pointer-events:auto}
+
+/* Modal (schedule) */
+.modal{display:none;position:fixed;inset:0;background:rgba(6,10,8,0.45);z-index:1800;align-items:center;justify-content:center;padding:18px}
+.modal[aria-hidden="false"]{display:flex}
+.modal-content{background:var(--color-surface);border-radius:16px;padding:18px;max-width:520px;width:100%;box-shadow:var(--shadow-lg);position:relative}
+.modal-close{position:absolute;right:12px;top:10px;border:0;background:none;font-size:1.1rem;cursor:pointer}
+.modal input[type="datetime-local"]{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.08)}
+*{box-sizing:border-box}
+body{font-family:Segoe UI, Roboto, Arial, sans-serif;margin:0;background:var(--bg);color:#222}
+.site-header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #eee}
+.brand{margin:0;font-size:1.25rem;color:var(--primary)}
+.main-nav a{margin-left:12px;color:#333;text-decoration:none;font-weight:600}
+
+/* Animated nav link underline */
+.main-nav a{position:relative;padding:6px 4px}
+.main-nav a::after{content:"";position:absolute;left:0;right:auto;bottom:-6px;height:3px;width:0;background:var(--accent);border-radius:3px;transition:width .28s cubic-bezier(.2,.9,.2,1)}
+.main-nav a:hover::after,.main-nav a:focus::after{width:100%}
+
+/* Header logo sizing */
+.header-left{display:flex;align-items:center;gap:10px}
+.logo{width:44px;height:44px;object-fit:cover;border-radius:6px}
+@media (max-width:480px){.logo{width:36px;height:36px}}
+.hero{padding:32px 18px;text-align:center}
+.skip-link{position:absolute;left:12px;top:8px;background:var(--color-surface);color:var(--primary);padding:8px 10px;border-radius:6px;border:1px solid rgba(0,0,0,0.06);z-index:999;transform:translateY(-120%);transition:transform .18s var(--ease)}
+.skip-link:focus{transform:translateY(0);outline:none;box-shadow:var(--shadow-sm)}
+.hero .promo-badge{display:inline-block;background:linear-gradient(90deg,rgba(14,138,122,0.12),rgba(255,111,89,0.06));color:var(--primary);padding:6px 10px;border-radius:999px;font-weight:700;margin-bottom:12px;border:1px solid rgba(14,138,122,0.06)}
+.hero h2{margin:0 0 16px;font-size:1.25rem}
+.tagline{font-style:italic;color:var(--muted);margin:6px 0 8px}
+.welcome{max-width:820px;margin:0 auto 14px;color:var(--muted);line-height:1.5}
+
+.why{max-width:980px;margin:14px auto;padding:18px;background:var(--color-surface);border-radius:var(--card-radius);border:1px solid rgba(0,0,0,0.06)}
+.why h2{margin-top:0}
+.why ul{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+.slideshow{position:relative;max-width:980px;margin:0 auto;overflow:hidden;border-radius:var(--card-radius)}
+.slideshow{position:relative;max-width:980px;margin:0 auto;overflow:hidden;border-radius:var(--card-radius);height:320px}
+.slideshow .slide{position:absolute;inset:0;opacity:0;transition:opacity .6s ease;animation-fill-mode:both;will-change:opacity}
+.slideshow img{display:block;width:100%;height:320px;object-fit:cover}
+.slideshow .slide:nth-child(1){animation:show 33s linear infinite 0s}
+.slideshow .slide:nth-child(2){animation:show 33s linear infinite 3s}
+.slideshow .slide:nth-child(3){animation:show 33s linear infinite 6s}
+.slideshow .slide:nth-child(4){animation:show 33s linear infinite 9s}
+.slideshow .slide:nth-child(5){animation:show 33s linear infinite 12s}
+.slideshow .slide:nth-child(6){animation:show 33s linear infinite 15s}
+.slideshow .slide:nth-child(7){animation:show 33s linear infinite 18s}
+.slideshow .slide:nth-child(8){animation:show 33s linear infinite 21s}
+.slideshow .slide:nth-child(9){animation:show 33s linear infinite 24s}
+.slideshow .slide:nth-child(10){animation:show 33s linear infinite 27s}
+.slideshow .slide:nth-child(11){animation:show 33s linear infinite 30s}
+.slideshow a img{cursor:pointer}
+@keyframes show{0%{opacity:0}4%{opacity:1}20%{opacity:1}24%{opacity:0}100%{opacity:0}}
+
+.menu{padding:28px 20px}
+.menu .lead{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--color-surface);padding:12px;border-radius:var(--card-radius);border:1px solid rgba(0,0,0,0.04);box-shadow:var(--shadow-sm);transition:transform .28s var(--ease),box-shadow .28s var(--ease)}
+.card img{width:100%;height:140px;object-fit:cover;border-radius:6px}
+.card h3{margin:8px 0 6px;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+
+.reviews{padding:28px 20px;background:#fff;margin:18px}
+.review-form{max-width:680px;margin:0 auto;display:grid;gap:10px}
+.review-form label{font-weight:600}
+.review-form select,.review-form textarea{padding:8px;border:1px solid #ddd;border-radius:6px}
+
+/* Buttons: improved contrast, larger touch targets and nicer animation */
+.btn{background:linear-gradient(90deg,var(--primary),var(--accent));color:#fff;padding:12px 14px;border:none;border-radius:12px;cursor:pointer;display:inline-block;box-shadow:var(--shadow-sm);transition:transform .32s var(--ease),box-shadow .32s var(--ease),filter .32s ease}
+.btn:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 40px rgba(11,18,16,0.12);filter:brightness(1.03)}
+.btn:active{transform:translateY(-2px) scale(0.995);box-shadow:0 10px 22px rgba(11,18,16,0.1)}
+.btn:focus{outline:none;box-shadow:0 0 0 6px rgba(11,61,46,0.12)}
+
+/* Primary CTA variation */
+.btn-cta{background:linear-gradient(90deg,var(--primary),var(--accent));color:#fff;padding:12px 14px;border:none;border-radius:12px;cursor:pointer;display:inline-block}
+.btn-cta:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 22px 50px rgba(11,18,16,0.14)}
+
+/* Gentle pulsing accent for primary CTAs */
+@keyframes pulseGlow{0%{box-shadow:0 10px 28px rgba(255,111,89,0.06)}50%{box-shadow:0 20px 48px rgba(255,111,89,0.10)}100%{box-shadow:0 10px 28px rgba(255,111,89,0.06)}}
+.btn--glow{animation: pulseGlow 3.6s infinite ease-in-out}
+
+@media (prefers-reduced-motion:reduce){
+	.btn,.btn-cta,.btn--glow{transition:none!important;animation:none!important}
+}
+
+/* Accent micro-animation used on cards */
+.card{transition:transform .22s ease,box-shadow .22s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,0,0,.08)}
+
+.rating .stars{display:flex;gap:6px;align-items:center}
+.rating input{display:none}
+.rating label{display:inline-block;padding:6px 8px;border-radius:4px;background:#f3f3f3;color:#333;cursor:pointer}
+.rating input:checked + label{background:var(--accent);color:#fff}
+
+.contact{padding:20px}
+.site-footer{padding:14px 20px;text-align:center;color:#666;background:#fff;border-top:1px solid #eee}
+
+@media (max-width:600px){.slideshow img{height:200px}}
+
+/* Menu page styles */
+.menu-list{padding:24px}
+.dish-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:20px}
+.dish{background:var(--color-surface);padding:10px;border-radius:var(--card-radius);border:1px solid rgba(0,0,0,0.04);text-align:center;box-shadow:var(--shadow-sm);transition:transform .28s var(--ease),box-shadow .28s var(--ease)}
+.dish img{width:100%;height:140px;object-fit:cover;border-radius:calc(var(--card-radius) - 8px)}
+.dish h3{margin:8px 0 6px;font-size:1rem}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.price{font-weight:700;color:var(--accent)}
+.stars{color:#c69b3b;font-weight:700}
+
+@media (max-width:480px){.dish img{height:110px}}
+
+/* Watermark logo on every page (non-interactive) */
+body::before{
+	content:"";
+	position:fixed;
+	inset:0;
+	background-image: url("../images/ChatGPT Image Jan 1, 2026, 09_15_23 PM.png");
+	background-repeat:no-repeat;
+	background-position:center center;
+	background-size:40vmin;
+	opacity:0.06;
+	pointer-events:none;
+	z-index:0;
+}
+
+/* Ensure main content sits above watermark */
+html,body,header,main,footer,.site-header,.menu-list{position:relative;z-index:1}
+
+/* Basic content container for About/Services/Contact pages */
+.container{max-width:980px;margin:22px auto;padding:18px;background:var(--color-surface);border-radius:var(--card-radius);border:1px solid rgba(0,0,0,0.04)}
+.container h2{margin-top:0}
+.container p{color:var(--muted);line-height:1.5}
+.container ul{color:var(--muted)}
+.container input,.container textarea{width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;margin-bottom:8px}
+
+/* Promise section */
+.promise{max-width:980px;margin:12px auto;padding:16px;background:#fff;border-radius:8px;border:1px solid #eee}
+.promise p{margin:0;color:var(--muted)}
+
+/* Dish of the Day */
+.dish-of-day{max-width:980px;margin:18px auto;padding:16px;background:#fff;border-radius:8px;border:1px solid #eee}
+.dish-of-day-card{display:flex;gap:12px;align-items:center}
+.dish-of-day-card img{width:160px;height:110px;object-fit:cover;border-radius:6px}
+.dish-of-day-info h3{margin:0 0 6px}
+.dish-of-day-info p{margin:0;color:var(--muted)}
+
+/* Footer styles */
+.site-footer{padding:18px 20px;text-align:center;color:#666;background:#fff;border-top:1px solid #eee}
+.site-footer .footer-content{max-width:980px;margin:0 auto}
+.site-footer .sitemap{margin:8px 0}
+.site-footer a{color:var(--accent);text-decoration:none}
+
+/* Cart and add-to-cart styles */
+.add-to-cart{margin-top:10px;padding:8px 10px;border-radius:6px}
+.cart-count{font-weight:700;color:var(--accent)}
+.cart{width:100%;border-collapse:collapse;margin:12px 0}
+.cart th,.cart td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+.cart img.mini{width:56px;height:42px;object-fit:cover;border-radius:6px}
+.cart-summary{margin:12px 0;padding:12px;background:#fff;border:1px solid #eee;border-radius:8px}
+
+@media (max-width:600px){
+	.cart img.mini{width:48px;height:36px}
+}
+

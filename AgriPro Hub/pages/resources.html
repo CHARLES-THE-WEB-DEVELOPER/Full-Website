@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AgriPro Hub Resources - Educational guides and articles for farmers and students"
+    />
+    <title>Resources - AgriPro Hub</title>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/resources.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- ==================== HEADER ==================== -->
+    <header class="header">
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <i class="fas fa-leaf"></i>
+            <span>AgriPro Hub</span>
+          </div>
+          <nav class="nav">
+            <ul class="nav-list">
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="../index.html#products">Products</a></li>
+              <li><a href="resources.html">Resources</a></li>
+              <li><a href="../index.html#about">About</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="resources-hero">
+      <div
+        class="hero-background"
+        style="
+          background: linear-gradient(
+            135deg,
+            #4caf50 0%,
+            #2d5016 50%,
+            #90ee90 100%
+          );
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: white;
+          font-size: 36px;
+          font-weight: bold;
+          height: 100%;
+          overflow: hidden;
+        "
+      >
+        Learning Center
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="container">
+        <div class="hero-content">
+          <h1>Learning Resources</h1>
+          <p>
+            Expert guides, articles, and tutorials for agricultural
+            professionals and students
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEARCH & FILTER ==================== -->
+    <section class="resources-tools">
+      <div class="container">
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search articles..."
+            aria-label="Search articles"
+          />
+        </div>
+        <div class="filter-tags">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="beginner">Beginner</button>
+          <button class="filter-btn" data-filter="professional">
+            Professional
+          </button>
+          <button class="filter-btn" data-filter="technology">
+            Technology
+          </button>
+          <button class="filter-btn" data-filter="sustainability">
+            Sustainability
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ARTICLES GRID ==================== -->
+    <section class="articles-section">
+      <div class="container">
+        <div class="articles-grid">
+          <!-- Article 1 -->
+          <article class="article-card slide-in" data-category="beginner">
+            <div
+              class="article-image"
+              style="
+                background: linear-gradient(135deg, #90ee90 0%, #7fd87f 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                font-size: 16px;
+                height: 250px;
+                overflow: hidden;
+              "
+            >
+              Soil Basics
+              <span class="category-badge beginner">Beginner</span>
+            </div>
+            <div class="article-content">
+              <h3>Soil Preparation: The Foundation of Farming</h3>
+              <p class="article-excerpt">
+                Learn essential soil preparation techniques that every farmer
+                should know. Understanding soil composition and proper
+                preparation can increase crop yields by up to 30%.
+              </p>
+              <div class="article-meta">
+                <span class="read-time"
+                  ><i class="fas fa-clock"></i> 8 min read</span
+                >
+                <span class="author">By Dr. Sarah Green</span>
+              </div>
+              <a href="#" class="read-more"
+                >Read Full Article <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Article 2 -->
+          <article class="article-card slide-in" data-category="technology">
+            <div
+              class="article-image"
+              style="
+                background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                font-size: 16px;
+                height: 250px;
+                overflow: hidden;
+              "
+            >
+              Precision Farming
+              <span class="category-badge technology">Technology</span>
+            </div>
+            <div class="article-content">
+              <h3>Introduction to Precision Agriculture</h3>
+              <p class="article-excerpt">
+                Discover how IoT sensors and data analytics are transforming
+                modern farming. Implement smart solutions to optimize resource
+                usage and maximize profitability.
+              </p>
+              <div class="article-meta">
+                <span class="read-time"
+                  ><i class="fas fa-clock"></i> 12 min read</span
+                >
+                <span class="author">By Prof. James Miller</span>
+              </div>
+              <a href="#" class="read-more"
+                >Read Full Article <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Article 3 -->
+          <article class="article-card slide-in" data-category="sustainability">
+            <div
+              class="article-image"
+              style="
+                background: linear-gradient(135deg, #6b8e23 0%, #556b2f 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                font-size: 16px;
+                height: 250px;
+                overflow: hidden;
+              "
+            >
+              Organic Farming
+              <span class="category-badge sustainability">Sustainability</span>
+            </div>
+            <div class="article-content">
+              <h3>Organic Farming: Sustainable Solutions for Tomorrow</h3>
+              <p class="article-excerpt">
+                Explore organic farming practices that protect the environment
+                while maintaining productivity. Learn about crop rotation,
+                composting, and natural pest management.
+              </p>
+              <div class="article-meta">
+                <span class="read-time"
+                  ><i class="fas fa-clock"></i> 10 min read</span
+                >
+                <span class="author">By Emma Thompson</span>
+              </div>
+              <a href="#" class="read-more"
+                >Read Full Article <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Article 4 -->
+          <article class="article-card slide-in" data-category="professional">
+            <div
+              class="article-image"
+              style="
+                background: linear-gradient(135deg, #556b2f 0%, #3d4d1f 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                font-size: 16px;
+                height: 250px;
+                overflow: hidden;
+              "
+            >
+              Crop Management
+              <span class="category-badge professional">Professional</span>
+            </div>
+            <div class="article-content">
+              <h3>Advanced Crop Management Strategies</h3>
+              <p class="article-excerpt">
+                Master advanced techniques for managing large-scale agricultural
+                operations. Includes pest management, disease prevention, and
+                yield optimization strategies.
+              </p>
+              <div class="article-meta">
+                <span class="read-time"
+                  ><i class="fas fa-clock"></i> 15 min read</span
+                >
+                <span class="author">By Dr. Michael Chen</span>
+              </div>
+              <a href="#" class="read-more"
+                >Read Full Article <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Article 5 -->
+          <article class="article-card slide-in" data-category="beginner">
+            <div
+              class="article-image"
+              style="
+                background: linear-gradient(135deg, #3cb371 0%, #2e8b57 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                font-size: 16px;
+                height: 250px;
+                overflow: hidden;
+              "
+            >
+              Crop Selection
+              <span class="category-badge beginner">Beginner</span>
+            </div>
+            <div class="article-content">
+              <h3>Choosing the Right Crops for Your Climate</h3>
+              <p class="article-excerpt">
+                A comprehensive guide to selecting crops based on climate, soil
+                type, and market demand. Make informed decisions to ensure
+                successful harvests.
+              </p>
+              <div class="article-meta">
+                <span class="read-time"
+                  ><i class="fas fa-clock"></i> 7 min read</span
+                >
+                <span class="author">By Lisa Johnson</span>
+              </div>
+              <a href="#" class="read-more"
+                >Read Full Article <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Article 6 -->
+          <article class="article-card slide-in" data-category="technology">
+            <div
+              class="article-image"
+              style="
+                background: linear-gradient(135deg, #8b7355 0%, #6b5a47 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                font-size: 16px;
+                height: 250px;
+                overflow: hidden;
+              "
+            >
+              Weather Technology
+              <span class="category-badge technology">Technology</span>
+            </div>
+            <div class="article-content">
+              <h3>Weather Forecasting for Farmers</h3>
+              <p class="article-excerpt">
+                Learn how to use advanced weather prediction tools to plan your
+                farming activities. Early warning systems can help prevent crop
+                losses and optimize harvest timing.
+              </p>
+              <div class="article-meta">
+                <span class="read-time"
+                  ><i class="fas fa-clock"></i> 9 min read</span
+                >
+                <span class="author">By Alex Rodriguez</span>
+              </div>
+              <a href="#" class="read-more"
+                >Read Full Article <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Article 7 -->
+          <article class="article-card slide-in" data-category="sustainability">
+            <div
+              class="article-image"
+              style="
+                background: linear-gradient(135deg, #2f4f4f 0%, #1c2e2e 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                font-size: 16px;
+                height: 250px;
+                overflow: hidden;
+              "
+            >
+              Water Conservation
+              <span class="category-badge sustainability">Sustainability</span>
+            </div>
+            <div class="article-content">
+              <h3>Water Conservation in Agriculture</h3>
+              <p class="article-excerpt">
+                Discover innovative irrigation techniques and water-saving
+                strategies. Learn how to reduce water consumption while
+                maintaining crop health and productivity.
+              </p>
+              <div class="article-meta">
+                <span class="read-time"
+                  ><i class="fas fa-clock"></i> 11 min read</span
+                >
+                <span class="author">By Dr. Patricia White</span>
+              </div>
+              <a href="#" class="read-more"
+                >Read Full Article <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+
+          <!-- Article 8 -->
+          <article class="article-card slide-in" data-category="professional">
+            <div
+              class="article-image"
+              style="
+                background: linear-gradient(135deg, #d4a574 0%, #b8956a 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                font-size: 16px;
+                height: 250px;
+                overflow: hidden;
+              "
+            >
+              Market Analysis
+              <span class="category-badge professional">Professional</span>
+            </div>
+            <div class="article-content">
+              <h3>Market Analysis: Maximizing Profit</h3>
+              <p class="article-excerpt">
+                Understand market trends, pricing strategies, and export
+                opportunities. Learn how successful farmers leverage market data
+                for better business decisions.
+              </p>
+              <div class="article-meta">
+                <span class="read-time"
+                  ><i class="fas fa-clock"></i> 13 min read</span
+                >
+                <span class="author">By Dr. David Kumar</span>
+              </div>
+              <a href="#" class="read-more"
+                >Read Full Article <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-column">
+            <div class="footer-logo">
+              <i class="fas fa-leaf"></i>
+              <span>AgriPro Hub</span>
+            </div>
+            <p class="footer-description">
+              Empowering agriculture through knowledge, innovation, and
+              community collaboration.
+            </p>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a href="#" aria-label="Twitter"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a href="#" aria-label="Instagram"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" aria-label="LinkedIn"
+                ><i class="fab fa-linkedin"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="../index.html#products">Products</a></li>
+              <li><a href="resources.html">Resources</a></li>
+              <li><a href="../index.html#about">About</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h4>Contact Info</h4>
+            <div class="contact-info">
+              <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                  <p class="contact-label">Email</p>
+                  <a href="mailto:info@agriprohub.com">info@agriprohub.com</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <div>
+                  <p class="contact-label">Phone</p>
+                  <a href="tel:+1234567890">+1 (234) 567-890</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <h4>Newsletter</h4>
+            <p>Subscribe for the latest agricultural insights.</p>
+            <form class="newsletter-form" id="newsletterForm">
+              <input
+                type="email"
+                placeholder="Your email"
+                required
+                aria-label="Email address"
+              />
+              <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2024 AgriPro Hub. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/resources.js"></script>
+  </body>
+</html>

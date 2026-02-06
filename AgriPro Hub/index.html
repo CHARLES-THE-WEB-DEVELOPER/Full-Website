@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AgriPro Hub - Empowering Agriculture Through Knowledge & Innovation"
+    />
+    <title>
+      AgriPro Hub - Empowering Agriculture Through Knowledge & Innovation
+    </title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Preloader / Splash Screen -->
+    <div id="preloader" class="preloader" aria-hidden="false" role="dialog" aria-label="Loading AgriPro Hub">
+      <div class="preloader-bg"></div>
+      <div class="preloader-content">
+        <div class="preloader-logo" aria-hidden="true">
+          <!-- Inline SVG logo for animated reveal -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="180" height="48" viewBox="0 0 240 64" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="pg1" x1="0" x2="1">
+                <stop offset="0%" stop-color="#4CAF50"/>
+                <stop offset="100%" stop-color="#2E7D32"/>
+              </linearGradient>
+              <linearGradient id="pg2" x1="0" x2="1">
+                <stop offset="0%" stop-color="#8BC34A"/>
+                <stop offset="100%" stop-color="#4CAF50"/>
+              </linearGradient>
+            </defs>
+            <g class="leaf-mark" transform="translate(8,8)">
+              <path class="leaf-1" d="M20 4c-6 1-16 7-18 18 6-2 11-7 15-11 4-4 6-7 3-7z" fill="url(#pg1)"/>
+              <path class="leaf-2" d="M22 6c4 2 12 9 10 20-5-3-9-9-13-13-3-3-2-7 3-7z" fill="url(#pg2)" opacity="0.95"/>
+            </g>
+            <g class="wordmark" transform="translate(64,42)">
+              <text class="wm-main" x="0" y="-6" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="20" font-weight="700" fill="#1B5E20">AgriPro</text>
+              <text class="wm-sub" x="68" y="-6" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#4CAF50">Hub</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="preloader-text">AgriPro Hub</div>
+
+        <div class="preloader-progress" aria-hidden="true">
+          <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="progress-fill" style="width:0%"></span>
+          </div>
+          <div class="progress-percent">0%</div>
+        </div>
+
+        <button id="preloader-skip" class="preloader-skip" aria-label="Skip loading">Skip</button>
+      </div>
+
+      <div class="preloader-shapes" aria-hidden="true">
+        <span class="dot d1"></span>
+        <span class="dot d2"></span>
+        <span class="dot d3"></span>
+      </div>
+    </div>
+    <!-- ==================== HEADER ==================== -->
+    <header class="header">
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <a href="/" class="brand" aria-label="AgriPro Hub home">
+              <img id="site-logo" src="assets/images/logo.svg" alt="AgriPro Hub logo" />
+            </a>
+          </div>
+          <nav class="nav">
+            <ul class="nav-list">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#products">Products</a></li>
+              <li><a href="pages/resources.html">Resources</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="pages/contact.html">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="home">
+      <div
+        class="hero-background"
+        style="
+          background: linear-gradient(
+            135deg,
+            #2d5016 0%,
+            #4caf50 50%,
+            #8b7355 100%
+          );
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: white;
+          font-size: 36px;
+          font-weight: bold;
+          height: 100%;
+          overflow: hidden;
+        "
+      >
+        <!-- Hero background with gradient -->
+        Agriculture Field
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="growing-plant-animation">
+            <div class="plant"></div>
+          </div>
+          <h1 class="hero-title fade-in">Growing Tomorrow's Solutions Today</h1>
+          <p class="hero-subtitle fade-in">
+            Empowering Agriculture Through Knowledge & Innovation
+          </p>
+          <div class="hero-buttons fade-in">
+            <a href="#products" class="btn btn-primary">Explore Products</a>
+            <a href="pages/resources.html" class="btn btn-secondary"
+              >Learn More</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SHOWCASE CAROUSEL ==================== -->
+    <section class="showcase-carousel" aria-label="Product showcase">
+      <div class="container">
+        <div class="carousel" id="productCarousel" aria-roledescription="carousel">
+          <div class="carousel-track">
+            <div class="carousel-slide" data-index="0">
+              <img src="https://images.unsplash.com/photo-1738598665698-7fd7af4b5e0c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600" alt="Smart Irrigation System" />
+              <div class="carousel-caption">Smart Irrigation System</div>
+            </div>
+            <div class="carousel-slide" data-index="1">
+              <img src="https://images.unsplash.com/photo-1723540561412-002d352416f0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600" alt="Crop Monitoring Drone" />
+              <div class="carousel-caption">Crop Monitoring Drone</div>
+            </div>
+            <div class="carousel-slide" data-index="2">
+              <img src="https://images.unsplash.com/photo-1506180064210-cfa64ed82c11?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600" alt="Greenhouse Automation" />
+              <div class="carousel-caption">Greenhouse Automation</div>
+            </div>
+            <div class="carousel-slide" data-index="3">
+              <img src="https://images.unsplash.com/photo-1700737837793-4190578e7ec9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600" alt="Cattle Health Monitoring" />
+              <div class="carousel-caption">Cattle Health Monitoring</div>
+            </div>
+            <div class="carousel-slide" data-index="4">
+              <img src="https://images.unsplash.com/photo-1631540158470-16d0c4225854?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600" alt="Seed Selection Guide" />
+              <div class="carousel-caption">Seed Selection Guide</div>
+            </div>
+            <div class="carousel-slide" data-index="5">
+              <img src="https://images.unsplash.com/photo-1631540146599-1f4dbc0694cd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600" alt="Tractor Sprayer" />
+              <div class="carousel-caption">Tractor Sprayer</div>
+            </div>
+            <div class="carousel-slide" data-index="6">
+              <img src="https://images.unsplash.com/photo-1635174815612-fd9636f70146?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600" alt="Combine Harvester" />
+              <div class="carousel-caption">Combine Harvester</div>
+            </div>
+            <div class="carousel-slide" data-index="7">
+              <img src="https://images.unsplash.com/photo-1641118593381-ded30a11d4e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600" alt="Tractor Plowing Field" />
+              <div class="carousel-caption">Tractor Plowing Field</div>
+            </div>
+          </div>
+
+          <button class="carousel-btn prev" aria-label="Previous slide">&#10094;</button>
+          <button class="carousel-btn next" aria-label="Next slide">&#10095;</button>
+
+          <div class="carousel-indicators" role="tablist" aria-label="Slide indicators"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURES SECTION ==================== -->
+    <section class="features" id="features">
+      <div class="container">
+        <h2 class="section-title">Why Choose AgriPro Hub</h2>
+        <div class="features-grid">
+          <div class="feature-card slide-in">
+            <div class="feature-icon">
+              <i class="fas fa-book"></i>
+            </div>
+            <h3>Expert Articles</h3>
+            <p>
+              Access comprehensive guides written by agricultural professionals
+              and researchers
+            </p>
+          </div>
+          <div class="feature-card slide-in">
+            <div class="feature-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>Market Prices</h3>
+            <p>
+              Real-time market data and pricing information for all major crops
+            </p>
+          </div>
+          <div class="feature-card slide-in">
+            <div class="feature-icon">
+              <i class="fas fa-cloud-sun"></i>
+            </div>
+            <h3>Weather Updates</h3>
+            <p>
+              Accurate weather forecasts and alerts tailored to your farming
+              region
+            </p>
+          </div>
+          <div class="feature-card slide-in">
+            <div class="feature-icon">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h3>Training Programs</h3>
+            <p>
+              Interactive workshops and certification courses for farmers and
+              students
+            </p>
+          </div>
+          <div class="feature-card slide-in">
+            <div class="feature-icon">
+              <i class="fas fa-microscope"></i>
+            </div>
+            <h3>Research Insights</h3>
+            <p>
+              Latest agricultural research and innovation updates from global
+              institutions
+            </p>
+          </div>
+          <div class="feature-card slide-in">
+            <div class="feature-icon">
+              <i class="fas fa-handshake"></i>
+            </div>
+            <h3>Community Hub</h3>
+            <p>
+              Connect with farmers, experts, and fellow enthusiasts worldwide
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRODUCTS SECTION ==================== -->
+    <section class="products" id="products">
+      <div class="container">
+        <h2 class="section-title">Our Products & Services</h2>
+        <div class="products-grid">
+          <!-- Product 1 -->
+          <div class="product-card">
+            <div
+              class="product-image"
+              style="
+                background: url('https://images.unsplash.com/photo-1738598665698-7fd7af4b5e0c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MXxzZWFyY2h8Mnx8c21hcnQlMjBpcnJpZ2F0aW9uJTIwYWdyaWN1bHR1cmV8ZW58MHx8fHwxNzY0NjgyMDkyfDA&ixlib=rb-4.1.0&q=80&w=1080') center/cover;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                font-size: 18px;
+              "
+            >
+              Smart Irrigation System
+              <div class="product-badge">New</div>
+            </div>
+            <div class="product-content">
+              <h3>Smart Irrigation System</h3>
+              <p>
+                Automated watering solution with IoT sensors for optimal crop
+                hydration
+              </p>
+              <div class="product-price">$1,299</div>
+              <button
+                class="btn btn-primary btn-small"
+                onclick="alert('Added to cart! This is a demo.')"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 2 -->
+          <div class="product-card">
+            <div
+              class="product-image"
+              style="
+                background: url('https://images.unsplash.com/photo-1738598665806-7ecc32c3594c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MXxzZWFyY2h8M3x8c21hcnQlMjBpcnJpZ2F0aW9uJTIwYWdyaWN1bHR1cmV8ZW58MHx8fHwxNzY0NjgyMDkyfDA&ixlib=rb-4.1.0&q=80&w=1080') center/cover;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                font-size: 18px;
+              "
+            >
+              Soil Testing Kit
+              <div class="product-badge">Popular</div>
+            </div>
+            <div class="product-content">
+              <h3>Soil Testing Kit</h3>
+              <p>
+                Complete soil analysis kit with nitrogen, phosphorus, and
+                potassium testing
+              </p>
+              <div class="product-price">$89</div>
+              <button
+                class="btn btn-primary btn-small"
+                onclick="alert('Added to cart! This is a demo.')"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 3 -->
+          <div class="product-card">
+            <div
+              class="product-image"
+              style="
+                background: url('https://images.unsplash.com/photo-1653226361684-2730bbab56b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MXxzZWFyY2h8MTl8fHNtYXJ0JTIwaXJyaWdhdGlvbiUyMGFncmljdWx0dXJlfGVufDB8fHx8MTc2NDY4MjA5Mnww&ixlib=rb-4.1.0&q=80&w=1080') center/cover;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                font-size: 18px;
+              "
+            >
+              Organic Fertilizers
+              <div class="product-badge">Eco</div>
+            </div>
+            <div class="product-content">
+              <h3>Organic Fertilizers</h3>
+              <p>
+                Premium organic fertilizer blends for sustainable and
+                chemical-free farming
+              </p>
+              <div class="product-price">From $45</div>
+              <button
+                class="btn btn-primary btn-small"
+                onclick="alert('Added to cart! This is a demo.')"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 4 -->
+          <div class="product-card">
+            <div
+              class="product-image"
+              style="
+                background: url('https://images.unsplash.com/photo-1723540561412-002d352416f0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MXxzZWFyY2h8OHx8c21hcnQlMjBpcnJpZ2F0aW9uJTIwYWdyaWN1bHR1cmV8ZW58MHx8fHwxNzY0NjgyMDkyfDA&ixlib=rb-4.1.0&q=80&w=1080') center/cover;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                font-size: 18px;
+              "
+            >
+              Crop Monitoring Drone
+              <div class="product-badge">Tech</div>
+            </div>
+            <div class="product-content">
+              <h3>Crop Monitoring Drone</h3>
+              <p>
+                Precision agriculture drone with thermal imaging and
+                multispectral sensors
+              </p>
+              <div class="product-price">$3,499</div>
+              <button
+                class="btn btn-primary btn-small"
+                onclick="alert('Added to cart! This is a demo.')"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 5 -->
+          <div class="product-card">
+            <div class="product-image" style="background: url('https://images.unsplash.com/photo-1506180064210-cfa64ed82c11?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MXxzZWFyY2h8MTJ8fHNtYXJ0JTIwaXJyaWdhdGlvbiUyMGFncmljdWx0dXJlfGVufDB8fHx8MTc2NDY4MjA5Mnww&ixlib=rb-4.1.0&q=80&w=1080') center/cover; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+              Greenhouse Automation
+              <div class="product-badge">Premium</div>
+            </div>
+            <div class="product-content">
+              <h3>Greenhouse Automation</h3>
+              <p>
+                Complete climate control system with automated temperature and
+                humidity management
+              </p>
+              <div class="product-price">$5,999</div>
+              <button
+                class="btn btn-primary btn-small"
+                onclick="alert('Added to cart! This is a demo.')"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 6 -->
+          <div class="product-card">
+            <div class="product-image" style="background: url('https://images.unsplash.com/photo-1597694107011-203fa70ea806?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MXxzZWFyY2h8Nnx8Y3JvcHMlMjBmaWVsZHxlbnwwfHx8fDE3NjQ2ODIwOTN8MA&ixlib=rb-4.1.0&q=80&w=1080') center/cover; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+              Mobile App
+              <div class="product-badge">Digital</div>
+            </div>
+            <div class="product-content">
+              <h3>Farming Mobile App</h3>
+              <p>
+                All-in-one platform for farm management, monitoring, and market
+                tracking
+              </p>
+              <div class="product-price">$9.99/month</div>
+              <button
+                class="btn btn-primary btn-small"
+                onclick="alert('Added to cart! This is a demo.')"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LIVESTOCK SECTION ==================== -->
+    <section class="livestock" id="livestock">
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2>Livestock Management Solutions</h2>
+          <p>Comprehensive tools and resources for modern livestock farming</p>
+        </div>
+        <div class="products-grid">
+          <!-- Livestock 1 -->
+          <div class="product-card">
+            <div
+              class="product-image"
+              style="
+                background: url('https://images.unsplash.com/photo-1700737837793-4190578e7ec9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MXxzZWFyY2h8Mnx8bGl2ZXN0b2NrJTIwY2F0dGxlfGVufDB8fHx8MTc2NDY4MjA5M3ww&ixlib=rb-4.1.0&q=80&w=1080') center/cover;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                font-size: 18px;
+              "
+            >
+              Cattle Health Monitoring
+            </div>
+            <div class="product-content">
+              <h3>Cattle Health Monitoring</h3>
+              <p>
+                Real-time health tracking system with automated alerts for
+                veterinary issues
+              </p>
+              <div class="product-price">$2,499</div>
+              <button
+                class="btn btn-primary btn-small"
+                onclick="alert('Added to cart! This is a demo.')"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Livestock 2 -->
+          <div class="product-card">
+            <div
+              class="product-image"
+              style="
+                background: url('https://images.unsplash.com/photo-1719410012546-ed693920539e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MXxzZWFyY2h8MTh8fGxpdmVzdG9jayUyMGNhdHRsZXxlbnwwfHx8fDE3NjQ2ODIwOTN8MA&ixlib=rb-4.1.0&q=80&w=1080') center/cover;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                font-size: 18px;
+              "
+            >
+              Feed Management System
+            </div>
+            <div class="product-content">
+              <h3>Feed Management System</h3>
+              <p>
+                Automated feed dispensing with nutritional tracking and cost
+                optimization
+              </p>
+              <div class="product-price">$1,899</div>
+              <button
+                class="btn btn-primary btn-small"
+                onclick="alert('Added to cart! This is a demo.')"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Livestock 3 -->
+          <div class="product-card">
+            <div
+              class="product-image"
+              style="
+                background: url('https://images.unsplash.com/photo-1657536011755-b6cbe9c4c522?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MXxzZWFyY2h8Nnx8bGl2ZXN0b2NrJTIwY2F0dGxlfGVufDB8fHx8MTc2NDY4MjA5M3ww&ixlib=rb-4.1.0&q=80&w=1080') center/cover;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                font-size: 18px;
+              "
+            >
+              Dairy Tracking Software
+            </div>
+            <div class="product-content">
+              <h3>Dairy Tracking Software</h3>
+              <p>
+                Complete milk production tracking with quality control and
+                market pricing
+              </p>
+              <div class="product-price">$499/month</div>
+              <button
+                class="btn btn-primary btn-small"
+                onclick="alert('Added to cart! This is a demo.')"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CROPS SECTION ==================== -->
+    <section class="crops" id="crops">
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2>Crop Production Solutions</h2>
+          <p>Advanced tools for maximizing crop yield and quality</p>
+        </div>
+        <div class="products-grid">
+          <!-- Crops 1 -->
+          <div class="product-card">
+            <div
+              class="product-image"
+              style="
+                background: url('https://images.unsplash.com/photo-1631540158470-16d0c4225854?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MXxzZWFyY2h8OHx8Y3JvcHMlMjBmaWVsZHxlbnwwfHx8fDE3NjQ2ODIwOTN8MA&ixlib=rb-4.1.0&q=80&w=1080') center/cover;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                font-size: 18px;
+              "
+            >
+              Seed Selection Guide
+            </div>
+            <div class="product-content">
+              <h3>Advanced Seed Selection Guide</h3>
+              <p>
+                Data-driven seed variety recommendations based on soil and
+                climate analysis
+              </p>
+              <div class="product-price">From $199</div>
+              <button
+                class="btn btn-primary btn-small"
+                onclick="alert('Added to cart! This is a demo.')"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Crops 2 -->
+          <div class="product-card">
+            <div
+              class="product-image"
+              style="
+                background: url('https://images.unsplash.com/photo-1600291076563-4c0d1a0e7b86?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MXxzZWFyY2h8NH8fY3JvcHMlMjBmaWVsZHxlbnwwfHx8fDE3NjQ2ODIwOTN8MA&ixlib=rb-4.1.0&q=80&w=1080') center/cover;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                font-size: 18px;
+              "
+            >
+              Pest Detection AI
+            </div>
+            <div class="product-content">
+              <h3>Pest Detection AI</h3>
+              <p>
+                Artificial intelligence powered pest and disease identification
+                with treatment plans
+              </p>
+              <div class="product-price">$899/season</div>
+              <button
+                class="btn btn-primary btn-small"
+                onclick="alert('Added to cart! This is a demo.')"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Crops 3 -->
+          <div class="product-card">
+            <div
+              class="product-image"
+              style="
+                background: url('https://images.unsplash.com/photo-1702896779536-1c44a8d3e390?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MXxzZWFyY2h8MTV8fGNyb3BzJTIwZmllbGR8ZW58MHx8fHwxNzY0NjgyMDkzfDA&ixlib=rb-4.1.0&q=80&w=1080') center/cover;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                font-size: 18px;
+              "
+            >
+              Irrigation Controller
+            </div>
+            <div class="product-content">
+              <h3>Smart Irrigation Controller</h3>
+              <p>
+                Weather-based irrigation automation to save water and increase
+                crop quality
+              </p>
+              <div class="product-price">$1,299</div>
+              <button
+                class="btn btn-primary btn-small"
+                onclick="alert('Added to cart! This is a demo.')"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-content">
+          <div class="about-text fade-in">
+            <h2>About AgriPro Hub</h2>
+            <p>
+              AgriPro Hub is dedicated to revolutionizing agriculture through
+              innovation, education, and community. We serve professionals,
+              students, and enthusiasts alike, providing cutting-edge tools and
+              knowledge to increase crop yields, reduce environmental impact,
+              and build a sustainable future for farming.
+            </p>
+            <p>
+              Our mission is to bridge the gap between traditional farming
+              practices and modern agricultural technology, making advanced
+              solutions accessible to farmers of all scales.
+            </p>
+            <div class="about-stats">
+              <div class="stat">
+                <h4>50K+</h4>
+                <p>Active Users</p>
+              </div>
+              <div class="stat">
+                <h4>100+</h4>
+                <p>Products & Services</p>
+              </div>
+              <div class="stat">
+                <h4>15+</h4>
+                <p>Countries</p>
+              </div>
+              <div class="stat">
+                <h4>95%</h4>
+                <p>Satisfaction Rate</p>
+              </div>
+            </div>
+          </div>
+          <div class="about-image">
+            <div class="about-image" style="background: url('https://images.unsplash.com/photo-1723540561412-002d352416f0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MXxzZWFyY2h8OHx8c21hcnQlMjBpcnJpZ2F0aW9uJTIwYWdyaWN1bHR1cmV8ZW58MHx8fHwxNzY0NjgyMDkyfDA&ixlib=rb-4.1.0&q=80&w=1080') center/cover; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 24px; height: 100%; overflow: hidden;">
+              Modern Farming
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Column 1: Logo & Description -->
+          <div class="footer-column">
+            <div class="footer-logo">
+              <i class="fas fa-leaf"></i>
+              <span>AgriPro Hub</span>
+            </div>
+            <p class="footer-description">
+              Empowering agriculture through knowledge, innovation, and
+              community collaboration. Building a sustainable future for global
+              farming.
+            </p>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a href="#" aria-label="Twitter"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a href="#" aria-label="Instagram"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" aria-label="LinkedIn"
+                ><i class="fab fa-linkedin"></i
+              ></a>
+              <a href="#" aria-label="YouTube"
+                ><i class="fab fa-youtube"></i
+              ></a>
+            </div>
+          </div>
+
+          <!-- Column 2: Quick Links -->
+          <div class="footer-column">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#products">Products</a></li>
+              <li><a href="pages/resources.html">Resources</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="pages/contact.html">Contact</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Contact Info -->
+          <div class="footer-column">
+            <h4>Contact Info</h4>
+            <div class="contact-info">
+              <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                  <p class="contact-label">Email</p>
+                  <a href="mailto:info@agriprohub.com">info@agriprohub.com</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <div>
+                  <p class="contact-label">Phone</p>
+                  <a href="tel:+1234567890">+1 (234) 567-890</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                  <p class="contact-label">Address</p>
+                  <p>123 Agricultural Lane<br />Green Valley, GV 12345</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 4: Newsletter -->
+          <div class="footer-column">
+            <h4>Newsletter</h4>
+            <p>
+              Subscribe to get the latest agricultural insights and updates.
+            </p>
+            <form class="newsletter-form" id="newsletterForm">
+              <input
+                type="email"
+                placeholder="Your email"
+                required
+                aria-label="Email address"
+              />
+              <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+            <p class="newsletter-info">
+              We respect your privacy. Unsubscribe at any time.
+            </p>
+          </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+          <p>&copy; 2024 AgriPro Hub. All rights reserved.</p>
+          <p>
+            Made with <i class="fas fa-heart"></i> by Your Development Team |
+            <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>

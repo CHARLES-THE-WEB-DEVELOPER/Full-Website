@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Food Palace Plaza</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <link rel="stylesheet" href="assets/css/home.css" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0b3d2e" />
+    <link
+      rel="apple-touch-icon"
+      href="assets/images/ChatGPT Image Jan 1, 2026, 09_15_23 PM.png"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <img
+            class="logo"
+            src="assets/images/ChatGPT Image Jan 1, 2026, 09_15_23 PM.png"
+            alt="Logo"
+          />
+          <span class="brand-text">Food Palace Plaza</span>
+        </a>
+
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          aria-label="Toggle navigation"
+        >
+          ☰
+        </button>
+
+        <nav class="main-nav" id="main-nav">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="menu.html">Menu</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html">Contact</a>
+          <a href="cart.html" class="btn btn-outline"
+            >Cart (<span class="cart-count">0</span>)</a
+          >
+          <a class="btn btn-cta" href="menu.html">View Menu</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="home" class="hero">
+        <div class="hero-inner container">
+          <div class="hero-text">
+            <span class="promo-badge" aria-hidden="true">Chef's Picks</span>
+            <h2>Welcome — Taste the best of continental & local dishes</h2>
+            <p class="tagline">Where great taste meets warm hospitality</p>
+            <p class="welcome">
+              Welcome to Food Palace Plaza — freshly prepared meals, crafted
+              with care and served with a smile.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-cta" href="menu.html">Order Now</a>
+              <a class="btn btn-outline" href="about.html">Learn More</a>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <div class="carousel" id="hero-carousel">
+              <button class="carousel-btn carousel-prev" aria-label="Previous">
+                ‹
+              </button>
+              <div class="carousel-track">
+                <!-- Continental (5) -->
+                <figure class="carousel-slide" data-cat="continental">
+                  <img
+                    src="assets/images/continental dishes/lunch/Spaghetti and Meatballs.jpeg"
+                    alt="Spaghetti & Meatballs"
+                  />
+                  <figcaption>Spaghetti & Meatballs — Continental</figcaption>
+                </figure>
+                <figure class="carousel-slide" data-cat="continental">
+                  <img
+                    src="assets/images/continental dishes/lunch/Pepper Steak.jpeg"
+                    alt="Pepper Steak"
+                  />
+                  <figcaption>Pepper Steak — Continental</figcaption>
+                </figure>
+                <figure class="carousel-slide" data-cat="continental">
+                  <img
+                    src="assets/images/continental dishes/lunch/chicken 65.jpg"
+                    alt="Chicken 65"
+                  />
+                  <figcaption>Chicken 65 — Continental</figcaption>
+                </figure>
+                <figure class="carousel-slide" data-cat="continental">
+                  <img
+                    src="assets/images/continental dishes/lunch/chicken biriyana.png"
+                    alt="Chicken Biryani"
+                  />
+                  <figcaption>Chicken Biryani — Continental</figcaption>
+                </figure>
+                <figure class="carousel-slide" data-cat="continental">
+                  <img
+                    src="assets/images/continental dishes/lunch/fish fry.jpg"
+                    alt="Fish Fry"
+                  />
+                  <figcaption>Fish Fry — Continental</figcaption>
+                </figure>
+
+                <!-- Local (5) -->
+                <figure class="carousel-slide" data-cat="local">
+                  <img
+                    src="assets/images/local dishes/lunch/jolof rice.jpeg"
+                    alt="Jollof Rice"
+                  />
+                  <figcaption>Jollof Rice — Local</figcaption>
+                </figure>
+                <figure class="carousel-slide" data-cat="local">
+                  <img
+                    src="assets/images/local dishes/lunch/etor.jpeg"
+                    alt="Etor"
+                  />
+                  <figcaption>Etor — Local</figcaption>
+                </figure>
+                <figure class="carousel-slide" data-cat="local">
+                  <img
+                    src="assets/images/local dishes/lunch/gari and beans.jpeg"
+                    alt="Gari and Beans"
+                  />
+                  <figcaption>Gari & Beans — Local</figcaption>
+                </figure>
+                <figure class="carousel-slide" data-cat="local">
+                  <img
+                    src="assets/images/local dishes/lunch/yam.jpeg"
+                    alt="Yam Dish"
+                  />
+                  <figcaption>Yam — Local</figcaption>
+                </figure>
+                <figure class="carousel-slide" data-cat="local">
+                  <img src="assets/images/carousel/emo tuo.jpg" alt="Emo Tuo" />
+                  <figcaption>Emo Tuo — Local</figcaption>
+                </figure>
+              </div>
+              <button class="carousel-btn carousel-next" aria-label="Next">
+                ›
+              </button>
+              <div class="carousel-indicators" role="tablist"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="why container">
+        <h2>Why Choose Us</h2>
+        <div class="why-grid">
+          <div class="why-card">
+            <h3>Fresh Ingredients</h3>
+            <p>Locally sourced produce and premium pantry staples.</p>
+          </div>
+          <div class="why-card">
+            <h3>Skilled Chefs</h3>
+            <p>Recipes crafted by experienced culinary teams.</p>
+          </div>
+          <div class="why-card">
+            <h3>Cozy Atmosphere</h3>
+            <p>Comfortable dining with friendly service.</p>
+          </div>
+          <div class="why-card">
+            <h3>Quick Service</h3>
+            <p>Fast takeout and reliable deliveries.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="promise">
+        <h2>Our Promise</h2>
+        <p>
+          At Food Palace Plaza, our promise is simple: to serve quality food
+          prepared in a clean environment and delivered with friendly service.
+          Every customer matters, and every meal is made with care and
+          attention.
+        </p>
+      </section>
+
+      <section class="dish-of-day container">
+        <h2>Dish of the Day</h2>
+        <div class="dish-of-day-card">
+          <img
+            src="assets/images/local dishes/lunch/jolof rice.jpeg"
+            alt="Jollof Rice with Grilled Chicken"
+          />
+          <div class="dish-of-day-info">
+            <h3>Chef's Special: Jollof Rice</h3>
+            <p>
+              Our chef’s special jollof rice served with grilled chicken and
+              fresh salad — rich, satisfying and made to share.
+            </p>
+            <a class="btn" href="menu.html#jollof">Order This Dish</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="menu" class="menu container">
+        <h2>Featured Dishes</h2>
+        <p class="lead">
+          A small selection from our continental and local collections.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <img
+              src="assets/images/continental dishes/lunch/Spaghetti and Meatballs.jpeg"
+              alt="Spaghetti"
+            />
+            <h3>Spaghetti & Meatballs</h3>
+            <p>
+              Classic comfort with a rich tomato sauce and hand-rolled
+              meatballs.
+            </p>
+          </article>
+
+          <article class="card">
+            <img
+              src="assets/images/local dishes/lunch/jolof rice.jpeg"
+              alt="Jolof Rice"
+            />
+            <h3>Jolof Rice</h3>
+            <p>
+              Flavourful rice cooked with tomatoes, peppers and aromatic spices.
+            </p>
+          </article>
+
+          <article class="card">
+            <img
+              src="assets/images/continental dishes/lunch/Pepper Steak.jpeg"
+              alt="Pepper Steak"
+            />
+            <h3>Pepper Steak</h3>
+            <p>Seared steak with a peppery sauce, best served with sides.</p>
+          </article>
+
+          <article class="card">
+            <img
+              src="assets/images/local dishes/supper/emo tuo.jpeg"
+              alt="Emo Tuo"
+            />
+            <h3>Emo Tuo</h3>
+            <p>A traditional local favorite served with rich soup.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="reviews" class="reviews container">
+        <h2>Leave a Review</h2>
+        <form class="review-form" action="#" method="post">
+          <label for="dish">Dish</label>
+          <select id="dish" name="dish">
+            <option>Spaghetti & Meatballs</option>
+            <option>Jolof Rice</option>
+            <option>Pepper Steak</option>
+            <option>Emo Tuo</option>
+          </select>
+
+          <fieldset class="rating">
+            <legend>Rating</legend>
+            <div class="stars">
+              <input type="radio" id="star5" name="rating" value="5" /><label
+                for="star5"
+                title="5 stars"
+                >5</label
+              >
+              <input type="radio" id="star4" name="rating" value="4" /><label
+                for="star4"
+                title="4 stars"
+                >4</label
+              >
+              <input type="radio" id="star3" name="rating" value="3" /><label
+                for="star3"
+                title="3 stars"
+                >3</label
+              >
+              <input type="radio" id="star2" name="rating" value="2" /><label
+                for="star2"
+                title="2 stars"
+                >2</label
+              >
+              <input type="radio" id="star1" name="rating" value="1" /><label
+                for="star1"
+                title="1 star"
+                >1</label
+              >
+            </div>
+          </fieldset>
+
+          <label for="comment">Comment</label>
+          <textarea
+            id="comment"
+            name="comment"
+            rows="4"
+            placeholder="Share your experience..."
+          ></textarea>
+
+          <button type="submit" class="btn">Submit Review</button>
+        </form>
+      </section>
+
+      <section id="contact" class="contact container">
+        <h2>Contact</h2>
+        <p>Call us or visit to place orders. Open daily from 9:00 to 22:00.</p>
+        <div class="contact-grid">
+          <div><strong>Phone:</strong> 059 788 3554</div>
+          <div><strong>Address:</strong> Asafo, Kumasi</div>
+          <div><strong>Hours:</strong> Daily 09:00 — 22:00</div>
+        </div>
+      </section>
+    </main>
+    <a class="sticky-order" href="menu.html" aria-label="Order Now"
+      >Order Now</a
+    >
+
+    <footer class="site-footer">
+      <button
+        class="footer-toggle"
+        id="footer-toggle"
+        aria-controls="footer-inner"
+        aria-expanded="false"
+        aria-label="Open footer menu"
+      >
+        ☰
+      </button>
+      <div class="container footer-inner" id="footer-inner">
+        <div class="footer-logo">
+          <a href="index.html" class="footer-brand-link">
+            <img
+              src="assets/images/ChatGPT Image Jan 1, 2026, 09_15_23 PM.png"
+              alt="Food Palace Plaza logo"
+            />
+            <span class="brand-text">Food Palace Plaza</span>
+          </a>
+        </div>
+        <div class="footer-col">
+          <h4>Food Palace Plaza</h4>
+          <p>Asafo, Kumasi</p>
+          <p>Phone: 059 788 3554</p>
+        </div>
+        <div class="footer-col">
+          <h4>Hours</h4>
+          <p>Daily 09:00 — 22:00</p>
+        </div>
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <p class="social-links">
+            <a href="#">Instagram</a> | <a href="#">Facebook</a> |
+            <a href="#">X</a>
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container">
+          © 2026 Food Palace Plaza. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/cart.js" defer></script>
+    <script src="assets/js/home.js" defer></script>
+    <!-- Bottom navigation for mobile-app-like experience -->
+    <nav class="bottom-nav" role="navigation" aria-label="Primary">
+      <a
+        class="bottom-nav__item"
+        href="index.html"
+        data-nav="home"
+        aria-current="true"
+      >
+        <span class="bottom-nav__icon">🏠</span>
+        <span class="bottom-nav__label">Home</span>
+      </a>
+      <a class="bottom-nav__item" href="menu.html" data-nav="menu">
+        <span class="bottom-nav__icon">📋</span>
+        <span class="bottom-nav__label">Menu</span>
+      </a>
+      <a class="bottom-nav__item" href="cart.html" data-nav="cart">
+        <span class="bottom-nav__icon">🛒</span>
+        <span class="bottom-nav__label">Cart</span>
+      </a>
+      <a class="bottom-nav__item" href="contact.html" data-nav="contact">
+        <span class="bottom-nav__icon">☎️</span>
+        <span class="bottom-nav__label">Contact</span>
+      </a>
+      <a class="bottom-nav__item" href="about.html" data-nav="about">
+        <span class="bottom-nav__icon">ℹ️</span>
+        <span class="bottom-nav__label">About</span>
+      </a>
+    </nav>
+  </body>
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CareHealth Hospital Emergency Services - 24/7 Emergency Room with Ambulance Services">
+  <title>Emergency Services - CareHealth Hospital</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <div class="header-top">
+      <div class="header-top-content">
+        <div class="header-contact">
+          <a href="tel:+233240000000"><i class="fas fa-phone"></i> <strong>+233 24 000 0000</strong></a>
+          <a href="tel:+233240000000" style="color: var(--danger-color);"><i class="fas fa-ambulance"></i> <strong>+233 24 000 0000</strong></a>
+          <a href="tel:+233240000001"><i class="fas fa-phone"></i> <strong>+233 24 000 0001</strong> Emergency Ext</a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="navbar container">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-heart"></i>
+        </div>
+        <span>CareHealth</span>
+      </div>
+      
+      <ul class="nav-menu">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="departments.html" class="nav-link">Departments</a></li>
+        <li><a href="doctors.html" class="nav-link">Our Doctors</a></li>
+        <li><a href="appointments.html" class="nav-link">Appointments</a></li>
+        <li><a href="patient-resources.html" class="nav-link">Patient Resources</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+        <li><a href="emergency.html" class="nav-emergency active">Emergency</a></li>
+        <li><a href="#" class="nav-link" onclick="openModal('loginModal')">Login</a></li>
+        <li><a href="#" class="nav-link" onclick="openModal('signupModal')">Sign Up</a></li>
+      </ul>
+
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========== EMERGENCY HERO ========== -->
+  <section class="bg-primary" style="color: white; padding: 60px 20px; text-align: center;">
+    <div class="hero-content">
+      <h1 style="font-size: 3.5rem; margin-bottom: 20px;">🚑 24/7 Emergency Services</h1>
+      <p style="font-size: 1.5rem; margin-bottom: 30px;">We're Always Here for You</p>
+      <div>
+        <a href="tel:911" class="btn btn-outline btn-lg" style="border-color: white; color: white; margin: 10px;">
+          <i class="fas fa-phone"></i> Call Emergency (911)
+        </a>
+        <a href="#ambulance" class="btn btn-outline btn-lg" style="border-color: white; color: white; margin: 10px;">
+          <i class="fas fa-ambulance"></i> Request Ambulance
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EMERGENCY HOTLINE ========== -->
+  <section>
+    <div class="container">
+      <div class="row col-2">
+        <div class="card animate-on-scroll" style="background-color: #fff3cd; border: none;">
+          <div class="card-body text-center">
+            <h2 class="text-danger" style="margin-bottom: 10px;">
+              <i class="fas fa-phone-alt"></i> Emergency Hotline
+            </h2>
+            <p style="font-size: 1.3rem; font-weight: 600; color: var(--danger-color); margin: 15px 0;">
+              +1 (234) 567-8900
+            </p>
+            <p style="color: var(--dark-color);">Available 24 hours, 7 days a week</p>
+            <p style="color: var(--gray-dark); margin-top: 20px;">
+              Our trained medical personnel are ready to help. Provide your location and symptoms for quick assistance.
+            </p>
+          </div>
+        </div>
+
+        <div class="card animate-on-scroll" style="background-color: #f8d7da; border: none;">
+          <div class="card-body text-center">
+            <h2 class="text-danger" style="margin-bottom: 10px;">
+              <i class="fas fa-map-marker-alt"></i> Emergency Room Location
+            </h2>
+            <p style="font-size: 1.1rem; margin: 15px 0;">
+              <strong>123 Medical Center Blvd</strong><br>
+              City, State 12345
+            </p>
+            <a href="#map" class="btn btn-danger">Get Directions</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== AMBULANCE REQUEST ========== -->
+  <section class="bg-light" id="ambulance">
+    <div class="container">
+      <div class="section-header">
+        <h2>Request Ambulance Service</h2>
+        <div class="section-divider"></div>
+        <p class="subtitle">Quick and professional emergency transport</p>
+      </div>
+
+      <div class="row col-2">
+        <div>
+          <form id="ambulanceForm" onsubmit="return requestAmbulance()">
+            <div class="form-group">
+              <label for="patientName">Patient Name *</label>
+              <input type="text" id="patientName" name="patientName" required placeholder="Full name">
+            </div>
+
+            <div class="form-group">
+              <label for="patientPhone">Phone Number *</label>
+              <input type="tel" id="patientPhone" name="patientPhone" required placeholder="(123) 456-7890">
+            </div>
+
+            <div class="form-group">
+              <label for="location">Current Location *</label>
+              <input type="text" id="location" name="location" required placeholder="Address or location details">
+            </div>
+
+            <div class="form-group">
+              <label for="driverName">Driver/Contact Person Name *</label>
+              <input type="text" id="driverName" name="driverName" required placeholder="Name of person at location">
+            </div>
+
+            <div class="form-group">
+              <label for="emergencyType">Type of Emergency *</label>
+              <select id="emergencyType" name="emergencyType" required>
+                <option value="">Select emergency type</option>
+                <option value="cardiac">Cardiac Emergency</option>
+                <option value="trauma">Trauma/Accident</option>
+                <option value="respiratory">Respiratory Distress</option>
+                <option value="stroke">Stroke Symptoms</option>
+                <option value="bleeding">Severe Bleeding</option>
+                <option value="fracture">Fracture/Injury</option>
+                <option value="allergic">Allergic Reaction</option>
+                <option value="other">Other Medical Emergency</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="description">Brief Description of Emergency *</label>
+              <textarea id="description" name="description" required placeholder="Describe the emergency situation..."></textarea>
+            </div>
+
+            <div class="form-check">
+              <input type="checkbox" id="confirm" name="confirm" required>
+              <label for="confirm">I confirm this is a genuine emergency *</label>
+            </div>
+
+            <button type="submit" class="btn btn-danger btn-lg btn-block">
+              <i class="fas fa-ambulance"></i> Request Ambulance Now
+            </button>
+          </form>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-body">
+              <h3 class="text-danger mb-3">What to Expect</h3>
+              <div class="mb-3">
+                <h5 class="text-primary"><i class="fas fa-phone"></i> Step 1: Call or Request</h5>
+                <p>Call 911 or fill out the ambulance request form. Stay on the line with emergency dispatch.</p>
+              </div>
+              <hr>
+              <div class="mb-3">
+                <h5 class="text-primary"><i class="fas fa-road"></i> Step 2: Ambulance Dispatch</h5>
+                <p>Our equipped ambulance with paramedics is dispatched to your location immediately.</p>
+              </div>
+              <hr>
+              <div class="mb-3">
+                <h5 class="text-primary"><i class="fas fa-siren"></i> Step 3: En Route</h5>
+                <p>Paramedics provide first aid and stabilization during transport to our ER.</p>
+              </div>
+              <hr>
+              <div class="mb-3">
+                <h5 class="text-primary"><i class="fas fa-hospital"></i> Step 4: Hospital Care</h5>
+                <p>Arrive at CareHealth ER where our trauma team is ready to provide emergency care.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mt-3">
+            <div class="card-body">
+              <h4 class="text-danger mb-3">Response Times</h4>
+              <ul style="padding-left: 20px;">
+                <li><strong>Urban Areas:</strong> 5-10 minutes</li>
+                <li><strong>Suburban Areas:</strong> 10-15 minutes</li>
+                <li><strong>Rural Areas:</strong> 20-25 minutes</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EMERGENCY PREPAREDNESS ========== -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <h2>Emergency Preparedness</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="row col-3">
+        <div class="card animate-on-scroll">
+          <div class="card-body">
+            <h3 class="text-primary mb-3"><i class="fas fa-heart"></i> Cardiac Emergency</h3>
+            <p><strong>Signs:</strong> Chest pain, shortness of breath, sweating, nausea</p>
+            <p><strong>Action:</strong> Call 911 immediately. Chew aspirin if not allergic. Stay calm.</p>
+            <a href="#" class="btn btn-primary btn-sm">Learn More</a>
+          </div>
+        </div>
+
+        <div class="card animate-on-scroll">
+          <div class="card-body">
+            <h3 class="text-primary mb-3"><i class="fas fa-head-side-virus"></i> Stroke Symptoms</h3>
+            <p><strong>Signs:</strong> Face drooping, arm weakness, speech difficulty</p>
+            <p><strong>Action:</strong> Call 911. Note the time symptoms started. Don't give food/water.</p>
+            <a href="#" class="btn btn-primary btn-sm">Learn More</a>
+          </div>
+        </div>
+
+        <div class="card animate-on-scroll">
+          <div class="card-body">
+            <h3 class="text-primary mb-3"><i class="fas fa-fire"></i> Severe Allergic Reaction</h3>
+            <p><strong>Signs:</strong> Difficulty breathing, swelling, rash</p>
+            <p><strong>Action:</strong> Call 911. Use epinephrine auto-injector if available.</p>
+            <a href="#" class="btn btn-primary btn-sm">Learn More</a>
+        </div>
+
+        <div class="card animate-on-scroll">
+          <div class="card-body">
+            <h3 class="text-primary mb-3"><i class="fas fa-traffic-light"></i> Traffic Accident</h3>
+            <p><strong>Signs:</strong> Injuries, vehicle damage, unconsciousness</p>
+            <p><strong>Action:</strong> Call 911. Move to safety if possible. Don't move injured persons.</p>
+            <a href="#" class="btn btn-primary btn-sm">Learn More</a>
+          </div>
+        </div>
+
+        <div class="card animate-on-scroll">
+          <div class="card-body">
+            <h3 class="text-primary mb-3"><i class="fas fa-cut"></i> Severe Bleeding</h3>
+            <p><strong>Signs:</strong> Uncontrolled bleeding, spurting blood</p>
+            <p><strong>Action:</strong> Call 911. Apply direct pressure with clean cloth.</p>
+            <a href="#" class="btn btn-primary btn-sm">Learn More</a>
+          </div>
+        </div>
+
+        <div class="card animate-on-scroll">
+          <div class="card-body">
+            <h3 class="text-primary mb-3"><i class="fas fa-lungs"></i> Choking</h3>
+            <p><strong>Signs:</strong> Inability to speak, cough, or breathe</p>
+            <p><strong>Action:</strong> Call 911. Perform Heimlich maneuver if trained.</p>
+            <a href="#" class="btn btn-primary btn-sm">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EMERGENCY FACILITIES ========== -->
+  <section class="bg-light">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Emergency Facilities</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="row col-2">
+        <div class="flex gap-3 animate-on-scroll">
+          <i class="fas fa-check-circle text-success" style="font-size: 1.5rem; flex-shrink: 0;"></i>
+          <div>
+            <h4>Level 1 Trauma Center</h4>
+            <p>Equipped to handle the most severe injuries and life-threatening conditions.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 animate-on-scroll">
+          <i class="fas fa-check-circle text-success" style="font-size: 1.5rem; flex-shrink: 0;"></i>
+          <div>
+            <h4>24/7 Emergency Physicians</h4>
+            <p>Board-certified emergency medicine specialists available round the clock.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 animate-on-scroll">
+          <i class="fas fa-check-circle text-success" style="font-size: 1.5rem; flex-shrink: 0;"></i>
+          <div>
+            <h4>Advanced Life Support</h4>
+            <p>Fully equipped ICU and ventilators for critical care management.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 animate-on-scroll">
+          <i class="fas fa-check-circle text-success" style="font-size: 1.5rem; flex-shrink: 0;"></i>
+          <div>
+            <h4>On-Site Surgery</h4>
+            <p>Operating rooms staffed and ready for emergency surgical procedures.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 animate-on-scroll">
+          <i class="fas fa-check-circle text-success" style="font-size: 1.5rem; flex-shrink: 0;"></i>
+          <div>
+            <h4>Imaging & Diagnostics</h4>
+            <p>CT, MRI, X-ray, and ultrasound available immediately for diagnosis.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 animate-on-scroll">
+          <i class="fas fa-check-circle text-success" style="font-size: 1.5rem; flex-shrink: 0;"></i>
+          <div>
+            <h4>Ambulance Fleet</h4>
+            <p>Multiple equipped ambulances with paramedics for rapid emergency response.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>About CareHealth</h4>
+        <p>CareHealth Hospital is a leading healthcare provider dedicated to excellence in medical care, patient safety, and community health.</p>
+        <div class="social-links">
+          <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="departments.html">Departments</a></li>
+          <li><a href="doctors.html">Our Doctors</a></li>
+          <li><a href="appointments.html">Book Appointment</a></li>
+          <li><a href="emergency.html">Emergency</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Contact Info</h4>
+        <p><i class="fas fa-map-marker-alt"></i> No. 12 Hospital Road, Accra, Ghana</p>
+        <p><i class="fas fa-phone"></i> +233 24 000 0000</p>
+        <p><i class="fas fa-envelope"></i> info@carehealthgh.com</p>
+        <p><i class="fas fa-clock"></i> Mon - Sun: 24/7 Open</p>
+      </div>
+
+      <div class="footer-section">
+        <h4>Newsletter</h4>
+        <p>Subscribe to get health tips and updates</p>
+        <div class="footer-newsletter-form">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email" required>
+          <button onclick="subscribeNewsletter()">Subscribe</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Accessibility</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <p>&copy; 2024 CareHealth Hospital. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Auth Modals -->
+  <div id="loginModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="loginTitle">Patient Login</h3>
+        <button class="modal-close" onclick="closeModal('loginModal')" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm" class="auth-form" onsubmit="return validateLoginForm('loginForm')">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" name="email" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" name="password" required />
+          </div>
+          <div class="form-group">
+            <button class="btn btn-primary btn-block" type="submit">Login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="signupModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="signupTitle">Create an Account</h3>
+        <button class="modal-close" onclick="closeModal('signupModal')" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="signupForm" class="auth-form" onsubmit="return validateSignupForm('signupForm')">
+          <div class="form-group">
+            <label for="signupEmail">Email</label>
+            <input type="email" id="signupEmail" name="email" required />
+          </div>
+          <div class="form-group">
+            <label for="signupPassword">Password</label>
+            <input type="password" id="signupPassword" name="password" required minlength="8" />
+            <div id="signupPasswordStrength" class="password-strength"><i></i></div>
+          </div>
+          <div class="form-group">
+            <label for="signupConfirm">Confirm Password</label>
+            <input type="password" id="signupConfirm" name="confirm" required />
+          </div>
+          <div class="form-group">
+            <button class="btn btn-primary btn-block" type="submit">Create Account</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact panel -->
+  <div class="contact-toggle" title="Need help?" aria-label="Open contact panel">
+    <i class="fas fa-comments"></i>
+  </div>
+  <aside class="contact-panel" aria-hidden="true" aria-label="Contact panel">
+    <div class="panel-header">
+      <strong>Need Help?</strong>
+      <button class="modal-close" onclick="toggleContactPanel()" aria-label="Close contact panel">&times;</button>
+    </div>
+    <div class="panel-body">
+      <form id="contactPanelForm" onsubmit="return false">
+        <div class="form-group">
+          <label for="contactName">Full Name</label>
+          <input type="text" id="contactName" name="name" required />
+        </div>
+        <div class="form-group">
+          <label for="contactEmail">Email</label>
+          <input type="email" id="contactEmail" name="email" required />
+        </div>
+        <div class="form-group">
+          <label for="contactSubject">Subject</label>
+          <input type="text" id="contactSubject" name="subject" required />
+        </div>
+        <div class="form-group">
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" name="message" required></textarea>
+        </div>
+        <div class="form-group">
+          <button class="btn btn-primary btn-block" type="submit" onclick="submitContactPanelForm(event)">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </aside>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

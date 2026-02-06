@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Departments and Services at CareHealth Hospital - Cardiology, Pediatrics, Surgery, and more"
+    />
+    <title>Departments & Services - CareHealth Hospital</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- ========== HEADER ========== -->
+    <header>
+      <div class="header-top">
+        <div class="header-top-content">
+          <div class="header-contact">
+            <a href="tel:+233240000000"
+              ><i class="fas fa-phone"></i> +233 24 000 0000</a
+            >
+            <a href="mailto:info@carehealthgh.com"
+              ><i class="fas fa-envelope"></i> info@carehealthgh.com</a
+            >
+            <a href="emergency.html"
+              ><i class="fas fa-map-marker-alt"></i> Emergency: Visit Our ER</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <nav class="navbar container">
+        <div class="logo">
+          <div class="logo-icon">
+            <i class="fas fa-heart"></i>
+          </div>
+          <span>CareHealth</span>
+        </div>
+
+        <ul class="nav-menu">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li>
+            <a href="departments.html" class="nav-link active">Departments</a>
+          </li>
+          <li><a href="doctors.html" class="nav-link">Our Doctors</a></li>
+          <li><a href="appointments.html" class="nav-link">Appointments</a></li>
+          <li>
+            <a href="patient-resources.html" class="nav-link"
+              >Patient Resources</a
+            >
+          </li>
+          <li><a href="blog.html" class="nav-link">Blog</a></li>
+          <li><a href="emergency.html" class="nav-emergency">Emergency</a></li>
+          <li>
+            <a href="#" class="nav-link" onclick="openModal('loginModal')"
+              >Login</a
+            >
+          </li>
+          <li>
+            <a href="#" class="nav-link" onclick="openModal('signupModal')"
+              >Sign Up</a
+            >
+          </li>
+        </ul>
+
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ========== PAGE HERO ========== -->
+    <section class="hero" style="padding: 60px 20px">
+      <div class="hero-content">
+        <h1>Our Departments & Services</h1>
+        <p>Comprehensive Healthcare Across Multiple Specialties</p>
+      </div>
+    </section>
+
+    <!-- ========== DEPARTMENTS GRID ========== -->
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <h2>Medical Departments</h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="row col-3">
+          <!-- Cardiology -->
+          <div class="card department-card animate-on-scroll">
+            <div
+              class="card-image"
+              style="
+                background: linear-gradient(135deg, #0066cc, #0052a3);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <i class="fas fa-heart" style="font-size: 4rem; color: white"></i>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Cardiology</h3>
+              <p class="card-text">
+                Specialized cardiac care including diagnostics, interventions,
+                and heart surgery.
+              </p>
+              <ul style="padding-left: 20px; margin: 15px 0">
+                <li>Coronary Angiography</li>
+                <li>Echocardiography</li>
+                <li>Cardiac Surgery</li>
+              </ul>
+              <a
+                href="departments/cardiology.html"
+                class="btn btn-primary btn-sm"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- Pediatrics -->
+          <div class="card department-card animate-on-scroll">
+            <div
+              class="card-image"
+              style="
+                background: linear-gradient(135deg, #00a651, #008540);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <i class="fas fa-baby" style="font-size: 4rem; color: white"></i>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Pediatrics</h3>
+              <p class="card-text">
+                Comprehensive healthcare for infants, children, and adolescents.
+              </p>
+              <ul style="padding-left: 20px; margin: 15px 0">
+                <li>Well-child Checkups</li>
+                <li>Immunizations</li>
+                <li>Pediatric Emergency Care</li>
+              </ul>
+              <a
+                href="departments/pediatrics.html"
+                class="btn btn-primary btn-sm"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- Surgery -->
+          <div class="card department-card animate-on-scroll">
+            <div
+              class="card-image"
+              style="
+                background: linear-gradient(135deg, #f39200, #e87700);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <i
+                class="fas fa-syringe"
+                style="font-size: 4rem; color: white"
+              ></i>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">General Surgery</h3>
+              <p class="card-text">
+                Advanced surgical services including laparoscopic and open
+                procedures.
+              </p>
+              <ul style="padding-left: 20px; margin: 15px 0">
+                <li>Laparoscopic Surgery</li>
+                <li>Trauma Surgery</li>
+                <li>Emergency Surgery</li>
+              </ul>
+              <a href="departments/surgery.html" class="btn btn-primary btn-sm"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- Maternity -->
+          <div class="card department-card animate-on-scroll">
+            <div
+              class="card-image"
+              style="
+                background: linear-gradient(135deg, #17a2b8, #138496);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <i
+                class="fas fa-flower-tulip"
+                style="font-size: 4rem; color: white"
+              ></i>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Maternity & OB/GYN</h3>
+              <p class="card-text">
+                Complete prenatal, natal, and postnatal care services.
+              </p>
+              <ul style="padding-left: 20px; margin: 15px 0">
+                <li>Prenatal Counseling</li>
+                <li>Normal & Cesarean Delivery</li>
+                <li>Postnatal Care</li>
+              </ul>
+              <a
+                href="departments/maternity.html"
+                class="btn btn-primary btn-sm"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- Radiology -->
+          <div class="card department-card animate-on-scroll">
+            <div
+              class="card-image"
+              style="
+                background: linear-gradient(135deg, #6c757d, #5a6268);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <i class="fas fa-x-ray" style="font-size: 4rem; color: white"></i>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Radiology & Imaging</h3>
+              <p class="card-text">
+                State-of-the-art diagnostic imaging with expert radiologists.
+              </p>
+              <ul style="padding-left: 20px; margin: 15px 0">
+                <li>CT Scan</li>
+                <li>MRI</li>
+                <li>Ultrasound & X-ray</li>
+              </ul>
+              <a
+                href="departments/radiology.html"
+                class="btn btn-primary btn-sm"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- Neurology -->
+          <div class="card department-card animate-on-scroll">
+            <div
+              class="card-image"
+              style="
+                background: linear-gradient(135deg, #28a745, #218838);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <i class="fas fa-brain" style="font-size: 4rem; color: white"></i>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Neurology</h3>
+              <p class="card-text">
+                Treatment for neurological disorders and brain conditions.
+              </p>
+              <ul style="padding-left: 20px; margin: 15px 0">
+                <li>Stroke Care</li>
+                <li>Epilepsy Management</li>
+                <li>Migraine Treatment</li>
+              </ul>
+              <a
+                href="departments/neurology.html"
+                class="btn btn-primary btn-sm"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- Orthopedics -->
+          <div class="card department-card animate-on-scroll">
+            <div
+              class="card-image"
+              style="
+                background: linear-gradient(135deg, #dc3545, #c82333);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <i class="fas fa-bone" style="font-size: 4rem; color: white"></i>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Orthopedics</h3>
+              <p class="card-text">
+                Bone, joint, and sports medicine specialists.
+              </p>
+              <ul style="padding-left: 20px; margin: 15px 0">
+                <li>Joint Replacement</li>
+                <li>Arthroscopy</li>
+                <li>Sports Medicine</li>
+              </ul>
+              <a href="#" class="btn btn-primary btn-sm">Learn More</a>
+            </div>
+          </div>
+
+          <!-- Dermatology -->
+          <div class="card department-card animate-on-scroll">
+            <div
+              class="card-image"
+              style="
+                background: linear-gradient(135deg, #e83e8c, #c61c7e);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <i class="fas fa-spa" style="font-size: 4rem; color: white"></i>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Dermatology</h3>
+              <p class="card-text">
+                Skin care and treatment for skin conditions.
+              </p>
+              <ul style="padding-left: 20px; margin: 15px 0">
+                <li>Acne Treatment</li>
+                <li>Laser Therapy</li>
+                <li>Skin Cancer Screening</li>
+              </ul>
+              <a href="#" class="btn btn-primary btn-sm">Learn More</a>
+            </div>
+          </div>
+
+          <!-- Internal Medicine -->
+          <div class="card department-card animate-on-scroll">
+            <div
+              class="card-image"
+              style="
+                background: linear-gradient(135deg, #20c997, #1aa179);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <i
+                class="fas fa-stethoscope"
+                style="font-size: 4rem; color: white"
+              ></i>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Internal Medicine</h3>
+              <p class="card-text">
+                Comprehensive adult medical care and disease management.
+              </p>
+              <ul style="padding-left: 20px; margin: 15px 0">
+                <li>Chronic Disease Management</li>
+                <li>Preventive Care</li>
+                <li>Hospitalization</li>
+              </ul>
+              <a href="#" class="btn btn-primary btn-sm">Learn More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section class="bg-light">
+      <div class="container text-center">
+        <h2 class="text-primary mb-3">Need a Specialist?</h2>
+        <p style="margin-bottom: 20px">
+          Book an appointment with our experts today
+        </p>
+        <a href="appointments.html" class="btn btn-primary btn-lg"
+          >Schedule Appointment</a
+        >
+        <a href="doctors.html" class="btn btn-secondary btn-lg"
+          >View Our Doctors</a
+        >
+      </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>About CareHealth</h4>
+          <p>
+            CareHealth Hospital is a leading healthcare provider dedicated to
+            excellence in medical care, patient safety, and community health.
+          </p>
+          <div class="social-links">
+            <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="departments.html">Departments</a></li>
+            <li><a href="doctors.html">Our Doctors</a></li>
+            <li><a href="appointments.html">Book Appointment</a></li>
+            <li><a href="emergency.html">Emergency</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <p>
+            <i class="fas fa-map-marker-alt"></i> No. 12 Hospital Road, Accra,
+            Ghana
+          </p>
+          <p><i class="fas fa-phone"></i> +233 24 000 0000</p>
+          <p><i class="fas fa-envelope"></i> info@carehealthgh.com</p>
+          <p><i class="fas fa-clock"></i> Mon - Sun: 24/7 Open</p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Newsletter</h4>
+          <p>Subscribe to get health tips and updates</p>
+          <div class="footer-newsletter-form">
+            <input
+              type="email"
+              id="newsletterEmail"
+              placeholder="Enter your email"
+              required
+            />
+            <button onclick="subscribeNewsletter()">Subscribe</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+          <a href="#">Accessibility</a>
+          <a href="#">Contact Us</a>
+        </div>
+        <p>&copy; 2024 CareHealth Hospital. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Auth Modals -->
+    <div
+      id="loginModal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="loginTitle"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 id="loginTitle">Patient Login</h3>
+          <button
+            class="modal-close"
+            onclick="closeModal('loginModal')"
+            aria-label="Close"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <form
+            id="loginForm"
+            class="auth-form"
+            onsubmit="return validateLoginForm('loginForm')"
+          >
+            <div class="form-group">
+              <label for="loginEmail">Email</label>
+              <input type="email" id="loginEmail" name="email" required />
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <button class="btn btn-primary btn-block" type="submit">
+                Login
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="signupModal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="signupTitle"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 id="signupTitle">Create an Account</h3>
+          <button
+            class="modal-close"
+            onclick="closeModal('signupModal')"
+            aria-label="Close"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <form
+            id="signupForm"
+            class="auth-form"
+            onsubmit="return validateSignupForm('signupForm')"
+          >
+            <div class="form-group">
+              <label for="signupEmail">Email</label>
+              <input type="email" id="signupEmail" name="email" required />
+            </div>
+            <div class="form-group">
+              <label for="signupPassword">Password</label>
+              <input
+                type="password"
+                id="signupPassword"
+                name="password"
+                required
+                minlength="8"
+              />
+              <div id="signupPasswordStrength" class="password-strength">
+                <i></i>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="signupConfirm">Confirm Password</label>
+              <input
+                type="password"
+                id="signupConfirm"
+                name="confirm"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <button class="btn btn-primary btn-block" type="submit">
+                Create Account
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact panel -->
+    <div
+      class="contact-toggle"
+      title="Need help?"
+      aria-label="Open contact panel"
+    >
+      <i class="fas fa-comments"></i>
+    </div>
+    <aside class="contact-panel" aria-hidden="true" aria-label="Contact panel">
+      <div class="panel-header">
+        <strong>Need Help?</strong>
+        <button
+          class="modal-close"
+          onclick="toggleContactPanel()"
+          aria-label="Close contact panel"
+        >
+          &times;
+        </button>
+      </div>
+      <div class="panel-body">
+        <form id="contactPanelForm" onsubmit="return false">
+          <div class="form-group">
+            <label for="contactName">Full Name</label>
+            <input type="text" id="contactName" name="name" required />
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Email</label>
+            <input type="email" id="contactEmail" name="email" required />
+          </div>
+          <div class="form-group">
+            <label for="contactSubject">Subject</label>
+            <input type="text" id="contactSubject" name="subject" required />
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" name="message" required></textarea>
+          </div>
+          <div class="form-group">
+            <button
+              class="btn btn-primary btn-block"
+              type="submit"
+              onclick="submitContactPanelForm(event)"
+            >
+              Send Message
+            </button>
+          </div>
+        </form>
+      </div>
+    </aside>
+
+    <script src="../assets/js/main.js"></script>
+  </body>
+</html>

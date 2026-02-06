@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cart — Food Palace Plaza</title>
+    <link rel="stylesheet" href="assets/css/site.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-left">
+        <img
+          class="logo"
+          src="assets/images/ChatGPT Image Jan 1, 2026, 09_15_23 PM.png"
+          alt="Logo"
+        />
+        <h1 class="brand">Food Palace Plaza</h1>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h2>Your Cart</h2>
+      <table class="cart" aria-live="polite">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Item</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="cart-table"></tbody>
+      </table>
+
+      <div class="cart-summary">
+        <p>Subtotal: <strong id="cart-subtotal">$0.00</strong></p>
+        <p>Delivery: <strong id="cart-delivery">$0.00</strong></p>
+        <p>
+          Tip:
+          <select id="cart-tip">
+            <option value="0">No tip</option>
+            <option value="0.05">5%</option>
+            <option value="0.1">10%</option>
+            <option value="0.15">15%</option>
+            <option value="custom">Custom</option>
+          </select>
+          <input
+            id="cart-tip-custom"
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="0.00"
+            style="display: none; width: 90px; margin-left: 8px"
+          />
+        </p>
+        <p>Total: <strong id="cart-total">$0.00</strong></p>
+        <p>
+          <button id="schedule-btn" class="btn btn-cta" type="button">
+            Schedule Delivery
+          </button>
+          <button id="checkout-now" class="btn" type="button">
+            Checkout Now
+          </button>
+        </p>
+      </div>
+
+      <h3>Checkout</h3>
+      <form id="checkout-form">
+        <label>Name <input name="name" required /></label>
+        <label>Phone <input name="phone" required /></label>
+
+        <div class="order-type">
+          <label
+            ><input type="radio" name="order-type" value="pickup" checked />
+            Pickup</label
+          >
+          <label
+            ><input type="radio" name="order-type" value="delivery" />
+            Delivery</label
+          >
+        </div>
+
+        <div id="delivery-address" style="display: none">
+          <label>Address <input name="address" /></label>
+        </div>
+
+        <label>Schedule <input type="datetime-local" name="schedule" /></label>
+
+        <button class="btn" type="submit">Place Order</button>
+      </form>
+
+      <!-- Schedule modal -->
+      <div id="schedule-modal" class="modal" aria-hidden="true">
+        <div
+          class="modal-content"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="schedule-title"
+        >
+          <button class="modal-close" id="schedule-close" aria-label="Close">
+            ✕
+          </button>
+          <h3 id="schedule-title">Schedule Delivery</h3>
+          <form id="schedule-form">
+            <p>Please choose when you'd like the delivery:</p>
+            <label
+              ><input type="radio" name="when" value="asap" checked /> Deliver
+              ASAP</label
+            ><br />
+            <label
+              ><input type="radio" name="when" value="in30" /> Deliver in 30
+              minutes</label
+            ><br />
+            <label
+              ><input type="radio" name="when" value="in60" /> Deliver in 60
+              minutes</label
+            ><br />
+            <label
+              ><input type="radio" name="when" value="specific" /> Deliver at
+              specific time</label
+            >
+            <div id="specific-time-wrap" style="display: none; margin-top: 8px">
+              <input
+                type="datetime-local"
+                id="specific-time"
+                name="specific-time"
+              />
+            </div>
+            <div
+              style="
+                margin-top: 12px;
+                display: flex;
+                gap: 8px;
+                align-items: center;
+              "
+            >
+              <button class="btn btn-cta" type="submit">
+                Confirm Schedule
+              </button>
+              <button class="btn" type="button" id="schedule-cancel">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <p>Food Palace Plaza — Asafo, Kumasi &nbsp; Phone: 059 788 3554</p>
+        <p class="sitemap">
+          Pages: <a href="index.html">Home</a> | <a href="menu.html">Menu</a> |
+          <a href="about.html">About</a> |
+          <a href="services.html">Services</a> |
+          <a href="contact.html">Contact</a>
+        </p>
+        <p>© 2026 Food Palace Plaza. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="assets/js/cart.js" defer></script>
+  </body>
+</html>
